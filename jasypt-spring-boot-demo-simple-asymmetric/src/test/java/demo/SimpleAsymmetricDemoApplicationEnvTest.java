@@ -16,7 +16,11 @@ import java.util.Arrays;
 
 import static com.ulisesbocchio.jasyptspringboot.util.AsymmetricCryptography.KeyFormat.PEM;
 
-@SpringBootTest(classes = SimpleAsymmetricDemoApplication.class)
+// JUnit Pioneer sets the private key outside of Spring's view, so it is not part of the context cache key.
+// The distinct property gives this class its own ApplicationContext instead of reusing (or being failed by)
+// the context of whichever key-format test happened to run first.
+@SpringBootTest(classes = SimpleAsymmetricDemoApplication.class,
+        properties = "demo.test.private-key-source=environment variable JASYPT_ENCRYPTOR_PRIVATEKEYSTRING")
 @SetEnvironmentVariable(key = "JASYPT_ENCRYPTOR_PRIVATEKEYSTRING", value = "-----BEGIN PRIVATE KEY-----\n" +
         "MIIEvAIBADANBgkqhkiG9w0BAQEFAASCBKYwggSiAgEAAoIBAQCtB/IYK8E52CYM\n" +
         "ZTpyIY9U0HqMewyKnRvSo6s+9VNIn/HSh9+MoBGiADa2MaPKvetS3CD3CgwGq/+L\n" +
