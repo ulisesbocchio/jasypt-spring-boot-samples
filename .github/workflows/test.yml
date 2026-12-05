@@ -26,21 +26,21 @@ jobs:
           java-version: ${{ matrix.java }}
           # Downloads should be rare now that the Maven repository is cached, so log each one.
           show-download-progress: true
-      # Build against the jasypt-spring-boot branch with the same name as this one when it exists, otherwise
-      # against master. The library repo is public, so neither the lookup nor the checkout needs a token and
-      # this also works for forks and Dependabot.
-      - name: Pick jasypt-spring-boot branch
+      # Tests run against the released jasypt.spring.boot.version from the root pom.xml, resolved from Maven Central.
+      # When jasypt-spring-boot has a branch with the same name as this one, that branch is built and installed instead,
+      # so changes that span both repos can be tested together. The library repo is public, so neither the lookup nor
+      # the checkout needs a token and this also works for forks and Dependabot.
+      - name: Look for a matching jasypt-spring-boot branch
         id: library_ref
         working-directory: ${{ runner.temp }}
         env:
           BRANCH: ${{ github.head_ref || github.ref_name }}
         run: |
-          if git ls-remote --exit-code --heads https://github.com/ulisesbocchio/jasypt-spring-boot.git "refs/heads/$BRANCH" > /dev/null; then
+          if [ "$BRANCH" != "master" ] && git ls-remote --exit-code --heads https://github.com/ulisesbocchio/jasypt-spring-boot.git "refs/heads/$BRANCH" > /dev/null; then
             echo "ref=$BRANCH" >> "$GITHUB_OUTPUT"
-          else
-            echo "ref=master" >> "$GITHUB_OUTPUT"
           fi
       - name: Checkout jasypt-spring-boot on branch ${{ steps.library_ref.outputs.ref }}
+        if: steps.library_ref.outputs.ref != ''
         uses: actions/checkout@v7
         with:
           repository: ulisesbocchio/jasypt-spring-boot
@@ -54,12 +54,14 @@ jobs:
           path: ~/.m2/repository
           key: maven-${{ runner.os }}-${{ hashFiles('**/pom.xml') }}
           restore-keys: maven-${{ runner.os }}-
-      - name: Build jasypt-spring-boot
-        run: mvn -B package --file jasypt-spring-boot/pom.xml
-      - name: Install jasypt-spring-boot artifact locally
-        run: mvn -B install -DskipTests --file jasypt-spring-boot/pom.xml
+      - name: Build and install jasypt-spring-boot
+        if: steps.library_ref.outputs.ref != ''
+        run: |
+          mvn -B package --file jasypt-spring-boot/pom.xml
+          mvn -B install -DskipTests --file jasypt-spring-boot/pom.xml
+          echo "LIBRARY_VERSION_ARG=-Djasypt.spring.boot.version=$(mvn --file jasypt-spring-boot/pom.xml help:evaluate -Dexpression=project.version -q -DforceStdout)" >> "$GITHUB_ENV"
       - name: Test with Maven
-        run: mvn -B test --file pom.xml -Djasypt.spring.boot.version=$(mvn --file jasypt-spring-boot/pom.xml help:evaluate -Dexpression=project.version -q -DforceStdout)
-      # Keeps the library build out of the cache, so a later run can only get it by building it.
-      - name: Remove locally installed jasypt-spring-boot artifacts
-        run: rm -rf ~/.m2/repository/com/github/ulisesbocchio
+        run: mvn -B test --file pom.xml $LIBRARY_VERSION_ARG
+      # Keeps locally built library snapshots out of the cache, so a later run can only get them by building them.
+      - name: Remove locally installed jasypt-spring-boot snapshots
+        run: find ~/.m2/repository/com/github/ulisesbocchio -maxdepth 2 -type d -name '*-SNAPSHOT' -prune -exec rm -rf {} + 2>/dev/null || true
