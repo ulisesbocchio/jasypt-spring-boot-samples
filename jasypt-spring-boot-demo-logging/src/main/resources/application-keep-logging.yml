@@ -1,0 +1,5 @@
+# Leave the logging system as Spring Boot initialized it, so that what StartupLogInitializer added to it survives.
+# Only do this when the logging configuration uses no encrypted properties.
+jasypt:
+  encryptor:
+    reset-logging-system: false

@@ -1,0 +1,14 @@
+jasypt:
+  encryptor:
+    password: ${JASYPT_ENCRYPTOR_PASSWORD:}
+
+spring:
+  application:
+    name: demo-logging
+  datasource:
+    url: jdbc:h2:mem:demo-logging
+    driver-class-name: org.h2.Driver
+    username: demo
+    password: ENC(fxFCutCCjbZkXefoX6B+A0NY2jpcDgeLto0ln4FvX4FZcrdnq7SaEiCyizdKrLHB)
+  liquibase:
+    change-log: classpath:db/changelog/db.changelog-master.yaml

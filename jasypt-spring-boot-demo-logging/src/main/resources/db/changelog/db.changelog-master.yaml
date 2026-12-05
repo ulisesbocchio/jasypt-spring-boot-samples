@@ -1,0 +1,23 @@
+databaseChangeLog:
+  - changeSet:
+      id: create-person-table
+      author: demo
+      changes:
+        - createTable:
+            tableName: person
+            columns:
+              - column:
+                  name: id
+                  type: bigint
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+              - column:
+                  name: name
+                  type: varchar(255)
+        - insert:
+            tableName: person
+            columns:
+              - column:
+                  name: name
+                  value: Uli
