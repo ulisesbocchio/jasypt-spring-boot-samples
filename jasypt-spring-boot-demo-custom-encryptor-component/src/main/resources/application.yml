@@ -1,0 +1,10 @@
+jasypt:
+  encryptor:
+    password: ${JASYPT_ENCRYPTOR_PASSWORD:}
+
+spring:
+  application:
+    name: demo-custom-encryptor-component
+
+secret:
+  property: ENC(KKszD+VtF73IaZOtuah4mQB3Q2tDASlQpFX54g346DRplQLtVPgVENZD5Yn8gdCH)

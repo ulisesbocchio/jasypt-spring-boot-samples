@@ -1,7 +1,6 @@
 package demo;
 
 
-import com.ulisesbocchio.jasyptspringboot.detector.DefaultPropertyDetector;
 import com.ulisesbocchio.jasyptspringboot.environment.StandardEncryptableEnvironment;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -37,8 +36,9 @@ public class CustomPrefixSuffixDemoApplication implements CommandLineRunner {
         //System.setProperty("jasypt.encryptor.password", "password");
         //Enable proxy mode for intercepting encrypted properties
         //System.setProperty("jasypt.encryptor.proxyPropertySources", "true");
+        //The custom environment reads the prefix and suffix from application.yml, like the rest of the app does
         new SpringApplicationBuilder()
-                .environment(StandardEncryptableEnvironment.builder().detector(new DefaultPropertyDetector("ENC@[", "]")).build())
+                .environment(new StandardEncryptableEnvironment())
                 .sources(CustomPrefixSuffixDemoApplication.class).run(args);
     }
 

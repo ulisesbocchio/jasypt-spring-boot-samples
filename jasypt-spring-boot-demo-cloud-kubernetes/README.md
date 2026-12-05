@@ -33,3 +33,15 @@ The tests need no cluster: they run the application against the in-memory Kubern
 - `LegacyBootstrapKubernetesDemoApplicationTest`: the same for applications that still read the ConfigMap through the
   legacy bootstrap context (`spring.cloud.bootstrap.enabled=true` and a `bootstrap.yml`). The configuration for this mode
   is in `src/test/resources`.
+
+## Supported and tested cases
+
+Both test classes verify the initial encrypted ConfigMap value through the `Environment` and `@ConfigurationProperties`,
+then replace that ConfigMap and wait for Spring Cloud Kubernetes polling to reload and decrypt the new value.
+
+This exercises the real Fabric8 client, Spring Cloud configuration loading and reload behavior against its in-memory HTTP
+API server, without requiring a live cluster or Docker. Keep this test boundary distinct from validation of a particular
+cluster's authentication or deployment configuration.
+
+Run against a compatible installed library with the version override in the [root README](../README.md).
+`GET /secret` deliberately exposes the synthetic demo value for verification; do not expose real secrets through it.

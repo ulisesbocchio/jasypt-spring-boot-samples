@@ -37,3 +37,17 @@ curl localhost:8080/demo
 ```
 
 `CloudRefreshDemoApplicationTest` does the same.
+
+## Supported and tested cases
+
+The test starts a real HTTP server with the `prepub` profile and verifies:
+
+- The active profile's encrypted API key is decrypted using that profile's password.
+- `POST /actuator/refresh` succeeds even though a lower-priority, overridden value was encrypted with the other password.
+- Updating an external imported YAML file changes the decrypted value observed through both `@ConfigurationProperties`
+  and a `@RefreshScope` bean.
+- A second update and refresh replaces the first value rather than retaining stale cached plaintext.
+
+The test uses a temporary file and synthetic values, and clears its system-property configuration afterwards.
+Run against a compatible installed library with the version override in the [root README](../README.md).
+The exposed demo endpoints return synthetic plaintext for verification; do not deploy this configuration with real secrets.
