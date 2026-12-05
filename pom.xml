@@ -26,6 +26,8 @@
         <module>jasypt-spring-boot-demo</module>
         <module>jasypt-spring-boot-demo-cloud-config</module>
         <module>jasypt-spring-boot-demo-cloud-config-embedded</module>
+        <module>jasypt-spring-boot-demo-cloud-kubernetes</module>
+        <module>jasypt-spring-boot-demo-cloud-refresh</module>
         <module>jasypt-spring-boot-demo-custom-detector</module>
         <module>jasypt-spring-boot-demo-custom-encryptor</module>
         <module>jasypt-spring-boot-demo-custom-encryptor-gcm</module>

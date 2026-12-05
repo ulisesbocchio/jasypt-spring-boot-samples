@@ -1,0 +1,11 @@
+# Read only when the legacy bootstrap context is enabled (spring.cloud.bootstrap.enabled=true)
+spring:
+  application:
+    name: demo-kubernetes
+  cloud:
+    kubernetes:
+      config:
+        sources:
+          - name: demo-config
+      secrets:
+        enabled: false
