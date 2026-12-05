@@ -19,24 +19,23 @@ package sample.tomcat;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.boot.test.web.client.TestRestTemplate;
-import org.springframework.http.HttpStatus;
-import org.springframework.http.ResponseEntity;
-
-import static org.junit.jupiter.api.Assertions.assertEquals;
+import org.springframework.boot.resttestclient.autoconfigure.AutoConfigureRestTestClient;
+import org.springframework.test.web.servlet.client.RestTestClient;
 
 @SpringBootTest(classes = SampleSecureWebApplicationWithCustomResolver.class, webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
+@AutoConfigureRestTestClient
 public class SampleSecureWebApplicationWithCustomResolverTest {
 
 	@Autowired
-    TestRestTemplate testRestTemplate;
+    RestTestClient restTestClient;
 
 	@Test
 	public void testHome() throws Exception {
-		TestRestTemplate secured = testRestTemplate.withBasicAuth("user", "password");
-		ResponseEntity<String> entity = secured.getForEntity("/", String.class);
-		assertEquals(HttpStatus.OK, entity.getStatusCode());
-		assertEquals("Hello, Secret Property: chupacabras", entity.getBody());
+		restTestClient.get().uri("/")
+				.headers(headers -> headers.setBasicAuth("user", "password"))
+				.exchange()
+				.expectStatus().isOk()
+				.expectBody(String.class).isEqualTo("Hello, Secret Property: chupacabras");
 	}
 
 }
