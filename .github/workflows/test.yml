@@ -1,6 +1,10 @@
 name: Java CI
 
-on: [push, pull_request]
+on:
+  push:
+    branches: [master]
+  pull_request:
+  workflow_dispatch:
 
 concurrency:
   # A push to master gets a group of its own, so every merge commit keeps its result. Other runs share a group per
@@ -11,6 +15,7 @@ concurrency:
 jobs:
   test:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     strategy:
       fail-fast: false
       matrix:
@@ -19,6 +24,8 @@ jobs:
     name: Java ${{ matrix.java }} ${{ matrix.distribution }} build
     steps:
       - uses: actions/checkout@v7
+      - name: Test library selection policy
+        run: python3 -B -m unittest discover -s .github/tests -p 'test_*.py'
       - name: Set up Java ${{ matrix.java }} ${{ matrix.distribution }}
         uses: actions/setup-java@v6
         with:
@@ -26,19 +33,36 @@ jobs:
           java-version: ${{ matrix.java }}
           # Downloads should be rare now that the Maven repository is cached, so log each one.
           show-download-progress: true
-      # Tests run against the released jasypt.spring.boot.version from the root pom.xml, resolved from Maven Central.
-      # When jasypt-spring-boot has a branch with the same name as this one, that branch is built and installed instead,
-      # so changes that span both repos can be tested together. The library repo is public, so neither the lookup nor
-      # the checkout needs a token and this also works for forks and Dependabot.
-      - name: Look for a matching jasypt-spring-boot branch
+      # master tests library master; other branches test a matching library branch when present,
+      # otherwise the release pinned in pom.xml. Resolve once so every checkout uses the logged commit.
+      # No token is required for this public lookup, including on forks and Dependabot PRs.
+      - name: Select jasypt-spring-boot commit
         id: library_ref
         working-directory: ${{ runner.temp }}
         env:
           BRANCH: ${{ github.head_ref || github.ref_name }}
         run: |
-          if [ "$BRANCH" != "master" ] && git ls-remote --exit-code --heads https://github.com/ulisesbocchio/jasypt-spring-boot.git "refs/heads/$BRANCH" > /dev/null; then
-            echo "ref=$BRANCH" >> "$GITHUB_OUTPUT"
-          fi
+          status=0
+          lookup=$(git ls-remote --exit-code --heads https://github.com/ulisesbocchio/jasypt-spring-boot.git "refs/heads/$BRANCH") || status=$?
+          case "$status" in
+            0)
+              read -r sha ref <<< "$lookup"
+              [[ "$sha" =~ ^[0-9a-f]{40}$ ]] && [ "$ref" = "refs/heads/$BRANCH" ] || exit 1
+              printf 'ref=%s\n' "$sha" >> "$GITHUB_OUTPUT"
+              printf 'Selected library branch %s at %s\n' "$BRANCH" "$sha"
+              ;;
+            2)
+              if [ "$BRANCH" = "master" ]; then
+                echo "::error::Library master was not found."
+                exit 1
+              fi
+              echo "No matching library branch; using the release pinned in pom.xml."
+              ;;
+            *)
+              echo "::error::Library branch lookup failed (exit $status); refusing a silent release fallback."
+              exit "$status"
+              ;;
+          esac
       - name: Checkout jasypt-spring-boot on branch ${{ steps.library_ref.outputs.ref }}
         if: steps.library_ref.outputs.ref != ''
         uses: actions/checkout@v7
@@ -57,11 +81,23 @@ jobs:
       - name: Build and install jasypt-spring-boot
         if: steps.library_ref.outputs.ref != ''
         run: |
-          mvn -B package --file jasypt-spring-boot/pom.xml
-          mvn -B install -DskipTests --file jasypt-spring-boot/pom.xml
-          echo "LIBRARY_VERSION_ARG=-Djasypt.spring.boot.version=$(mvn --file jasypt-spring-boot/pom.xml help:evaluate -Dexpression=project.version -q -DforceStdout)" >> "$GITHUB_ENV"
+          # Unit tests stay enabled. The real-Maven plugin fixtures run in the library's own CI,
+          # not again in every samples job while preparing its dependency.
+          mvn -B install -Dinvoker.skip=true --file jasypt-spring-boot/pom.xml
+          version=$(mvn --file jasypt-spring-boot/pom.xml help:evaluate -Dexpression=project.version -q -DforceStdout)
+          sha=$(git -C jasypt-spring-boot rev-parse HEAD)
+          printf 'Testing built library %s at %s\n' "$version" "$sha"
+          printf 'LIBRARY_VERSION_ARG=-Djasypt.spring.boot.version=%s\n' "$version" >> "$GITHUB_ENV"
       - name: Test with Maven
-        run: mvn -B test --file pom.xml $LIBRARY_VERSION_ARG
+        run: |
+          version_args=()
+          if [ -n "${LIBRARY_VERSION_ARG:-}" ]; then
+            version_args+=("$LIBRARY_VERSION_ARG")
+          else
+            version=$(mvn --file pom.xml help:evaluate -Dexpression=jasypt.spring.boot.version -q -DforceStdout)
+            printf 'Testing released library %s\n' "$version"
+          fi
+          mvn -B test --file pom.xml "${version_args[@]}"
       # Keeps locally built library snapshots out of the cache, so a later run can only get them by building them.
       - name: Remove locally installed jasypt-spring-boot snapshots
         run: find ~/.m2/repository/com/github/ulisesbocchio -maxdepth 2 -type d -name '*-SNAPSHOT' -prune -exec rm -rf {} + 2>/dev/null || true
