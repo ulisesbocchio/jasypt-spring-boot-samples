@@ -21,18 +21,16 @@ import org.junit.jupiter.api.Test;
 import org.junitpioneer.jupiter.SetSystemProperty;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.boot.test.web.client.TestRestTemplate;
-import org.springframework.http.HttpStatus;
-import org.springframework.http.ResponseEntity;
-
-import static org.junit.jupiter.api.Assertions.assertEquals;
+import org.springframework.boot.resttestclient.autoconfigure.AutoConfigureRestTestClient;
+import org.springframework.test.web.servlet.client.RestTestClient;
 
 @SetSystemProperty(key = "jasypt.encryptor.password", value = "password")
 @SpringBootTest(classes = SampleWebApplication.class, webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
+@AutoConfigureRestTestClient
 public class SampleWebApplicationTest {
 
 	@Autowired
-    TestRestTemplate testRestTemplate;
+    RestTestClient restTestClient;
 
     @BeforeAll
     public static void beforeClass() {
@@ -41,10 +39,10 @@ public class SampleWebApplicationTest {
 
 	@Test
 	public void testHome() throws Exception {
-
-		ResponseEntity<String> entity = testRestTemplate.getForEntity("/", String.class);
-		assertEquals(HttpStatus.OK, entity.getStatusCode());
-		assertEquals("Hello, Secret Property: chupacabras", entity.getBody());
+		restTestClient.get().uri("/")
+				.exchange()
+				.expectStatus().isOk()
+				.expectBody(String.class).isEqualTo("Hello, Secret Property: chupacabras");
 	}
 
 }

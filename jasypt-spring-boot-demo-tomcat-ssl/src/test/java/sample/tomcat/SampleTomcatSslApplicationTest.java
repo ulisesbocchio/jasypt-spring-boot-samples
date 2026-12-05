@@ -29,16 +29,12 @@ import org.junit.jupiter.api.Test;
 import org.junitpioneer.jupiter.SetSystemProperty;
 import org.springframework.boot.test.context.SpringBootContextLoader;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.boot.test.web.client.TestRestTemplate;
 import org.springframework.boot.test.web.server.LocalServerPort;
 import org.springframework.core.env.ConfigurableEnvironment;
-import org.springframework.http.HttpStatus;
-import org.springframework.http.ResponseEntity;
+import org.springframework.http.client.ClientHttpRequestFactory;
 import org.springframework.http.client.HttpComponentsClientHttpRequestFactory;
 import org.springframework.test.context.ContextConfiguration;
-import org.springframework.web.client.RestTemplate;
-
-import static org.junit.jupiter.api.Assertions.assertEquals;
+import org.springframework.test.web.servlet.client.RestTestClient;
 
 class EncryptableEnvironmentContextLoader extends SpringBootContextLoader {
 
@@ -59,20 +55,22 @@ public class SampleTomcatSslApplicationTest {
 
     @Test
     public void testHome() throws Exception {
-        TestRestTemplate testRestTemplate = new TestRestTemplate();
-        customize(testRestTemplate.getRestTemplate());
-        ResponseEntity<String> entity = testRestTemplate.getForEntity("https://localhost:" + port, String.class);
-        assertEquals(HttpStatus.OK, entity.getStatusCode());
-        assertEquals("Hello, Secret Property: chupacabras", entity.getBody());
+        RestTestClient restTestClient = RestTestClient.bindToServer(trustingSelfSignedCertificates())
+                .baseUrl("https://localhost:" + port)
+                .build();
+        restTestClient.get().uri("/")
+                .exchange()
+                .expectStatus().isOk()
+                .expectBody(String.class).isEqualTo("Hello, Secret Property: chupacabras");
     }
 
     @SneakyThrows
-    public void customize(RestTemplate restTemplate) {
+    private ClientHttpRequestFactory trustingSelfSignedCertificates() {
         SSLConnectionSocketFactory socketFactory = new SSLConnectionSocketFactory(new SSLContextBuilder().loadTrustMaterial(null, new TrustSelfSignedStrategy()).build());
 
         PoolingHttpClientConnectionManager cm = PoolingHttpClientConnectionManagerBuilder.create().setSSLSocketFactory(socketFactory).build();
 
         HttpClient httpClient = HttpClients.custom().setConnectionManager(cm).build();
-        restTemplate.setRequestFactory(new HttpComponentsClientHttpRequestFactory(httpClient));
+        return new HttpComponentsClientHttpRequestFactory(httpClient);
     }
 }
