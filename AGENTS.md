@@ -27,7 +27,7 @@ This repository is the application-level integration-test suite for `jasypt-spri
 - Preserve the compiler's annotation-processor configuration and Surefire's `--add-opens` for `java.lang` and `java.util`: JUnit Pioneer tests modify environment variables on modern JDKs.
 
 ## Sample map
-There are currently 25 modules, listed in the root POM.
+There are currently 27 modules, listed in the root POM.
 
 - `jasypt-spring-boot-demo-simple-starter`: useful first example of starter integration and encrypted values consumed through Spring; no external database/server required.
 - `jasypt-spring-boot-demo-simple`: minimal annotation-based integration.
@@ -42,6 +42,8 @@ There are currently 25 modules, listed in the root POM.
 - `jasypt-spring-boot-demo-web`, `jasypt-spring-boot-demo-web-secure`, `jasypt-spring-boot-demo-web-secure-custom-resolver`, and `jasypt-spring-boot-demo-tomcat-ssl`: HTTP, security, and SSL integration.
 - `jasypt-spring-boot-demo-cloud-config`: standalone Cloud Config workflow includes Docker Compose configuration. Read its README before launching services.
 - `jasypt-spring-boot-demo-cloud-config-embedded`: separate embedded Cloud Config example.
+- `jasypt-spring-boot-demo-cloud-refresh`: profile-specific passwords, real actuator refresh, external YAML updates and refresh-scoped rebinding.
+- `jasypt-spring-boot-demo-cloud-kubernetes`: real Fabric8/Spring Cloud ConfigMap reload integration against an in-memory API server, through config import and legacy bootstrap.
 
 ## Build and test
 Run from this repository root using an installed Maven (`mvn`).

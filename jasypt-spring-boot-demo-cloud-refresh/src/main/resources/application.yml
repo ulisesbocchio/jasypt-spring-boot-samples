@@ -1,0 +1,21 @@
+spring:
+  application:
+    name: demo-cloud-refresh
+  config:
+    # A file outside the jar that can change while the app runs. POST /actuator/refresh reads it again.
+    import: optional:file:${demo.overrides:./overrides.yml}
+
+jasypt:
+  encryptor:
+    password: ${DEFAULT_ENCRYPTOR_PASSWORD:}
+
+demo:
+  # "default-api-key", encrypted with the default password
+  api-key: ENC(FiumkO/tjUvQZAfnYoErzLZj/Pqp6+eYEP1+wr+asZmJZK6lbc3m/nxXGhTq6XhQ)
+  greeting: not configured
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: refresh

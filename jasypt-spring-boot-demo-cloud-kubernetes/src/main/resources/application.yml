@@ -1,0 +1,21 @@
+spring:
+  application:
+    name: demo-kubernetes
+  config:
+    import: "kubernetes:"
+  cloud:
+    kubernetes:
+      config:
+        sources:
+          - name: demo-config
+      secrets:
+        enabled: false
+      reload:
+        enabled: true
+        mode: polling
+        period: 5s
+        strategy: refresh
+
+jasypt:
+  encryptor:
+    password: ${JASYPT_ENCRYPTOR_PASSWORD:}

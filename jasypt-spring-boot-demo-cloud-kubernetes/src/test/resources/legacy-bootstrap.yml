@@ -1,0 +1,14 @@
+# application.yml without the "kubernetes:" import: with the legacy bootstrap context the ConfigMap is read
+# by the bootstrap context instead.
+spring:
+  cloud:
+    kubernetes:
+      reload:
+        enabled: true
+        mode: polling
+        period: 500ms
+        strategy: refresh
+
+jasypt:
+  encryptor:
+    password: ${JASYPT_ENCRYPTOR_PASSWORD:}

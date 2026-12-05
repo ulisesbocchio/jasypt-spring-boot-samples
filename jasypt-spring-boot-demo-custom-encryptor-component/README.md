@@ -34,3 +34,16 @@ Two things to notice:
   injected.
 * `SecretService` injects a `StringEncryptor` by type and gets `PasswordEncryptor`. The encryptor that
   `jasypt-spring-boot` defines itself is a fallback bean, so it does not get in the way.
+
+## Supported and tested cases
+
+`ComponentEncryptorDemoApplicationTest` starts the real application and verifies:
+
+- Decryption of values from `application.yml`, read through both the `Environment` and the injected service.
+- An encrypted environment variable read by its original name and relaxed `demo.api-key` name.
+- Constructor-injected `@Value` configuration on the custom encryptor during early startup.
+- Injection by `StringEncryptor` type selecting the component, with the same instance used by the service.
+- An encryption/decryption round trip through that component.
+
+Use only the bundled synthetic credentials and values when running the demo: its runner deliberately logs decrypted
+example values. Run tests against the installed library version as described in the [root README](../README.md).
