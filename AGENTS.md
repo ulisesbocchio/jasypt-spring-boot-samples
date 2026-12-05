@@ -12,7 +12,8 @@ This repository is the application-level integration-test suite for `jasypt-spri
 
 ## Coupled repositories and CI
 - Library CI (`../jasypt-spring-boot/.github/workflows/maven.yml`) always checks out this repository: it selects a same-named samples branch if available, otherwise `master`. After packaging/testing and installing the library, it runs this entire test reactor against that exact library version.
-- This repository's CI (`.github/workflows/test.yml`) normally tests the release in the parent POM. For a non-master branch with a matching library branch, it builds/tests and installs the library branch first, then overrides `jasypt.spring.boot.version` for the sample tests.
+- This repository's CI (`.github/workflows/test.yml`) builds library `master` for samples `master`. Other branches build a matching library branch if one exists, otherwise use the release in the parent POM. The branch is resolved to a commit SHA once and logged with its version. A failed network lookup is an error, not permission to silently fall back to the release.
+- When preparing a library dependency, samples CI runs its unit tests and installs with `-Dinvoker.skip=true`. The library's own six-leg CI matrix owns the full Maven plugin Invoker coverage; samples CI must not duplicate it.
 - Both workflows run Java 17, 21, and 25 on Zulu and Temurin. Use matching branch names for coordinated cross-repository changes when branches are requested.
 - A passing library-only build does not establish integration compatibility. When library behavior changes, run the affected sample tests during development and the full samples reactor for broader validation against the local library.
 - Treat external dependencies and differing configuration styles as deliberate test coverage. Do not replace them with mocks, homogenize configuration, disable tests, or remove integrations solely to obtain a green build.
@@ -45,7 +46,7 @@ There are currently 24 modules, listed in the root POM.
 Run from this repository root using an installed Maven (`mvn`).
 
 ```sh
-# All samples against the released version in the parent POM
+# Tests against the released version in the POM (only for compatible samples)
 mvn -B -ntp test
 
 # Focused starter sample, including reactor prerequisites
@@ -75,6 +76,7 @@ mvn -B -ntp test "-Djasypt.spring.boot.version=$LIBRARY_VERSION"
 - Preserve coverage of starter vs annotation vs custom-environment activation, custom bean names, encryption formats, and bootstrap/logging timing.
 - For a library regression, add the smallest relevant sample regression test and coordinate the implementation in the separate library repository.
 - Do not assume a local sibling checkout changes dependency resolution or CI behavior; supply the local version override and follow the branch-pairing rules above.
+- Development samples may contain regressions for unreleased library fixes. Use the installed sibling library/version override above; a plain `mvn test` against the last release may intentionally expose those old bugs.
 - Keep credentials and key material synthetic. Never replace example fixtures with real secrets or print private keys, tokens, or real decrypted values.
 - Do not weaken security examples, change encryption defaults, or rewrite encrypted fixtures merely to make a test pass without explaining the compatibility effect.
 - Do not run file-mutating encryption goals against user files; use disposable fixture copies.
