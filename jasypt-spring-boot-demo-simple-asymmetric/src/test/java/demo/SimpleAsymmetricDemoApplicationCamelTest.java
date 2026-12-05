@@ -40,7 +40,11 @@ import static com.ulisesbocchio.jasyptspringboot.util.AsymmetricCryptography.Key
         "lfq/EHpL0Wmn59SHvNwtHU2qx3Ne6M0nQtneCCfR78OcnqQ7+L+3YCMqYGJHNFSa\n" +
         "rd+dewfKoPnWw0WyGFEWCg==\n" +
         "-----END PRIVATE KEY-----")
-@SpringBootTest(classes = SimpleAsymmetricDemoApplication.class)
+// JUnit Pioneer sets the private key outside of Spring's view, so it is not part of the context cache key.
+// The distinct property gives this class its own ApplicationContext instead of reusing (or being failed by)
+// the context of whichever key-format test happened to run first.
+@SpringBootTest(classes = SimpleAsymmetricDemoApplication.class,
+        properties = "demo.test.private-key-source=system property jasypt.encryptor.privateKeyString")
 public class SimpleAsymmetricDemoApplicationCamelTest {
 
     @Autowired
