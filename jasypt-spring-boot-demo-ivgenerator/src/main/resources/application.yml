@@ -6,4 +6,4 @@ jasypt:
       - org.springframework.boot.context.event.ApplicationStartedEvent
 
 secret2:
-  property: ENC(VsW0IMmYs2hbQJMVcpxp8eZxFyvuAg4wRQaIwv5sT4hL0SuwVq38SlSLPz8SEORy)
+  property: ENC(AJAJ7Z1nh/2DQ8p3kqKCll0GjcO+7iFJy2j8RAMt78AI/G2MD3nt2SueLXqfdZ+3)

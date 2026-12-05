@@ -22,7 +22,7 @@ import java.util.Map;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 @SpringBootTest(classes = CloudConfigDemoApplication.class)
-@SetEnvironmentVariable(key = "FOO_BAR", value = "ENC(Zu51R5wTUaBbhJJoj8usPJ+h3Rd4Mw8qU1NxqOtSPJM0nZaYhhdpndWp1xcEdvsr)")
+@SetEnvironmentVariable(key = "FOO_BAR", value = "ENC(Zp0eU2/02H0sVQYd1/vxUTtljkSox4jf12OXjDgtlkXDVbzrseOebclKpWDEtQpt)")
 @SetSystemProperty(key = "jasypt.encryptor.password", value = "password")
 public class CloudConfigDemoApplicationTest {
 
@@ -44,19 +44,19 @@ public class CloudConfigDemoApplicationTest {
     @Test
     public void decryptEncript() {
         System.out.println(encryptor.encrypt("config-server"));
-        Assertions.assertEquals(encryptor.decrypt("5HHB8n649TNGdJxLjV1PFO8xPmrhWeDFWizBn1y0kPQesBA5jb+Oz1yEP9YLBBtA"), "chupacabras");
+        Assertions.assertEquals(encryptor.decrypt("KGZcJ4sOAIkok71H68aVZegjPkX8fAgEZhaBZhOsduYgF+m4vGZt0m74XS/N6Ixm"), "chupacabras");
     }
 
     @Test
     public void scopeRefresh() {
         Map<String, Object> map = new HashMap<>();
-        map.put("testPropertyThatWillChange", "ENC(rSbEWcizD0aYexvDcky4yotGdtgRp125B88JDHwTsTIm1VRKsYzcFlEsL9jyqCvNn5kxwfGgOVwsnZDW+w7IFg==)");
+        map.put("testPropertyThatWillChange", "ENC(GCTqetEAAnS76Ty4Zi17Qya2So5XBppNQfUu3tDHBj6VBmBRe97ybGfOVH8de51sOXXAiCysWL7WJhTEO1s3OQ==)");
         MapPropertySource ps = new MapPropertySource("refreshtest", map);
         EncryptablePropertySourceConverter propertyConverter = applicationContext.getBean(EncryptablePropertySourceConverter.class);
         PropertySource<?> eps = propertyConverter.makeEncryptable(ps);
         environment.getPropertySources().addLast(eps);
         Assertions.assertEquals("theValueYouWantToEncrypt", environment.getProperty("testPropertyThatWillChange"));
-        map.put("testPropertyThatWillChange", "ENC(AZWn9RKhE+y3KdgB5NbCLjzHHxPe+PhAPXTd/r4Nm9BQ0NtcEoDS896yNsRPaRZxBPQtww+Vu31G7Mdtr/6UFQ==)");
+        map.put("testPropertyThatWillChange", "ENC(97/2VGo+h+alIluwML3y6yl2q1DZIjyrpEw2q8sTDEub5UWosDx/gV5uU0NCZ/zjNSKUOnjah6DiIBs2SehZlA==)");
         // change at the value level now reflects immediately due to new caching strategy
         // Assertions.assertEquals("theValueYouWantToEncrypt", environment.getProperty("testPropertyThatWillChange"));
         // Assertions.assertEquals("theNewValueYouWantToEncrypt", environment.getProperty("testPropertyThatWillChange"));
@@ -69,15 +69,15 @@ public class CloudConfigDemoApplicationTest {
     @Test
     public void environmentChanged() {
         Map<String, Object> map = new HashMap<>();
-        map.put("testPropertyThatWillChange", "ENC(rSbEWcizD0aYexvDcky4yotGdtgRp125B88JDHwTsTIm1VRKsYzcFlEsL9jyqCvNn5kxwfGgOVwsnZDW+w7IFg==)");
+        map.put("testPropertyThatWillChange", "ENC(GCTqetEAAnS76Ty4Zi17Qya2So5XBppNQfUu3tDHBj6VBmBRe97ybGfOVH8de51sOXXAiCysWL7WJhTEO1s3OQ==)");
         MapPropertySource ps = new MapPropertySource("refreshtest", map);
         EncryptablePropertySourceConverter propertyConverter = applicationContext.getBean(EncryptablePropertySourceConverter.class);
         PropertySource<?> eps = propertyConverter.makeEncryptable(ps);
         environment.getPropertySources().addLast(eps);
         Assertions.assertEquals("theValueYouWantToEncrypt", environment.getProperty("testPropertyThatWillChange"));
         environment.getPropertySources().replace("refreshtest", ps);
-        map.put("testPropertyThatWillChange", "ENC(AZWn9RKhE+y3KdgB5NbCLjzHHxPe+PhAPXTd/r4Nm9BQ0NtcEoDS896yNsRPaRZxBPQtww+Vu31G7Mdtr/6UFQ==)");
-        Assertions.assertEquals("ENC(AZWn9RKhE+y3KdgB5NbCLjzHHxPe+PhAPXTd/r4Nm9BQ0NtcEoDS896yNsRPaRZxBPQtww+Vu31G7Mdtr/6UFQ==)", environment.getProperty("testPropertyThatWillChange"));
+        map.put("testPropertyThatWillChange", "ENC(97/2VGo+h+alIluwML3y6yl2q1DZIjyrpEw2q8sTDEub5UWosDx/gV5uU0NCZ/zjNSKUOnjah6DiIBs2SehZlA==)");
+        Assertions.assertEquals("ENC(97/2VGo+h+alIluwML3y6yl2q1DZIjyrpEw2q8sTDEub5UWosDx/gV5uU0NCZ/zjNSKUOnjah6DiIBs2SehZlA==)", environment.getProperty("testPropertyThatWillChange"));
         applicationContext.publishEvent(new EnvironmentChangeEvent(Collections.emptySet()));
         Assertions.assertEquals("theNewValueYouWantToEncrypt", environment.getProperty("testPropertyThatWillChange"));
         environment.getPropertySources().remove("refreshtest");
@@ -87,15 +87,15 @@ public class CloudConfigDemoApplicationTest {
     @Test
     public void environmentChangedWithScope() {
         Map<String, Object> map = new HashMap<>();
-        map.put("testPropertyThatWillChange", "ENC(rSbEWcizD0aYexvDcky4yotGdtgRp125B88JDHwTsTIm1VRKsYzcFlEsL9jyqCvNn5kxwfGgOVwsnZDW+w7IFg==)");
+        map.put("testPropertyThatWillChange", "ENC(GCTqetEAAnS76Ty4Zi17Qya2So5XBppNQfUu3tDHBj6VBmBRe97ybGfOVH8de51sOXXAiCysWL7WJhTEO1s3OQ==)");
         MapPropertySource ps = new MapPropertySource("refreshtest", map);
         EncryptablePropertySourceConverter propertyConverter = applicationContext.getBean(EncryptablePropertySourceConverter.class);
         PropertySource<?> eps = propertyConverter.makeEncryptable(ps);
         environment.getPropertySources().addLast(eps);
         Assertions.assertEquals("theValueYouWantToEncrypt", environment.getProperty("testPropertyThatWillChange"));
         environment.getPropertySources().replace("refreshtest", ps);
-        map.put("testPropertyThatWillChange", "ENC(AZWn9RKhE+y3KdgB5NbCLjzHHxPe+PhAPXTd/r4Nm9BQ0NtcEoDS896yNsRPaRZxBPQtww+Vu31G7Mdtr/6UFQ==)");
-        Assertions.assertEquals("ENC(AZWn9RKhE+y3KdgB5NbCLjzHHxPe+PhAPXTd/r4Nm9BQ0NtcEoDS896yNsRPaRZxBPQtww+Vu31G7Mdtr/6UFQ==)", environment.getProperty("testPropertyThatWillChange"));
+        map.put("testPropertyThatWillChange", "ENC(97/2VGo+h+alIluwML3y6yl2q1DZIjyrpEw2q8sTDEub5UWosDx/gV5uU0NCZ/zjNSKUOnjah6DiIBs2SehZlA==)");
+        Assertions.assertEquals("ENC(97/2VGo+h+alIluwML3y6yl2q1DZIjyrpEw2q8sTDEub5UWosDx/gV5uU0NCZ/zjNSKUOnjah6DiIBs2SehZlA==)", environment.getProperty("testPropertyThatWillChange"));
         applicationContext.publishEvent(new RefreshScopeRefreshedEvent());
         Assertions.assertEquals("theNewValueYouWantToEncrypt", environment.getProperty("testPropertyThatWillChange"));
         environment.getPropertySources().remove("refreshtest");
