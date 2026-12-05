@@ -27,7 +27,7 @@ jasypt:
         gcm-secret-key-password: sumbudrule
         gcm-secret-key-salt: "IctRxdSQc1jlT5ij8dlZ7A=="
 secret:
-    property: ENC(EgsWQkRAU6cHM2s+2tkHo1ZLV4hjOJ7EQQzvT8qjtKPFJOuDluvIdD0eyW+PFM3xcwizFuLCuKlj6nCRIgAsOfuh)
+    property: ENC(SlNCAgAJJ8Ahy1HF1JBzWOVPmKPx2VnsaXnAZMJwBaeJXdDhEZ7PCsyWiTxY+RmmyyLloJG7v7TD75h3kCPGs1R5Qt5ippdPk+0tMVCApSH9rfuapBnJl6rD)
 
 ---
 spring:
@@ -37,5 +37,20 @@ spring:
 jasypt:
     encryptor:
         gcm-secret-key-password: sumbudrule
+secret:
+    property: ENC(SlNCAgAJJ8DLzvyyUqwjochvSwsDLN3TgutXG8oUJNpTPHpW8IIowDQBnVMr4oPPtdg/A4P0blMqOSFjrDrp0UmSipTxw3V4N9A3MEnU8Grn8S06lKOE7amB)
+
+---
+# A value encrypted by a version before 5.0 with nothing but a password. Those values do not carry their salt and
+# iteration count, so they are only read when gcm-legacy-decryption is enabled. Meant for the time it takes to
+# re-encrypt them, for instance with `mvn jasypt:upgrade`.
+spring:
+    config:
+        activate:
+            on-profile: legacy
+jasypt:
+    encryptor:
+        gcm-secret-key-password: sumbudrule
+        gcm-legacy-decryption: true
 secret:
     property: ENC(VSnGHHUXqHitpliE28VwCG7IPspV3qNzmh2jf/2tu3Nf1lParI2k0U15SFXqSzIkTxpfQGrbR1Si8CDhaZSjLrsN)

@@ -10,8 +10,8 @@ import org.springframework.core.env.ConfigurableEnvironment;
 import org.springframework.test.context.ContextConfiguration;
 
 @SetSystemProperty(key = "jasypt.encryptor.password", value = "password")
-@SetEnvironmentVariable(key = "FOO_BAR", value = "ENC(DbG1GppXOsFa2G69PnmADvQFI3esceEhJYbaEIKCcEO5C85JEqGAhfcjFMGnoRFf)")
-@SetSystemProperty(key = "ENCRYPTED_PASSWORD", value = "9ah+QnEdccHCkARkGZ7f0v5BLXXC+z0mr4hyjgE8T2G7mF75OBU1DgmC0YsGis8x")
+@SetEnvironmentVariable(key = "FOO_BAR", value = "ENC(M9OZRFfnHGz7T6E3U3c2SYiMTo4Nhtx2plhW+jAOf0vygjDyeNT7oCU0FxzaXLFb)")
+@SetSystemProperty(key = "ENCRYPTED_PASSWORD", value = "F/xAJJoYoOflMG5qaLJ+W/2gXvnHRYYQQQGKgLCM9dVWStT4KY0I5J8scSY0mpzg")
 @SpringBootTest(classes = CustomEnvironmentSimpleDemoApplication.class)
 @ContextConfiguration(loader = CustomEnvironmentContextLoader.class)
 public class CustomEnvironmentSimpleDemoApplicationTest {

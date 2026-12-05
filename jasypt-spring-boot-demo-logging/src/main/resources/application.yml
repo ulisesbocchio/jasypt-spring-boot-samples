@@ -9,6 +9,6 @@ spring:
     url: jdbc:h2:mem:demo-logging
     driver-class-name: org.h2.Driver
     username: demo
-    password: ENC(fxFCutCCjbZkXefoX6B+A0NY2jpcDgeLto0ln4FvX4FZcrdnq7SaEiCyizdKrLHB)
+    password: ENC(OhCl6W9/vA56Cyk69jRsFkapZdgvKK5mKnd83R2B2OEfI2MAu3CiELQBK5+QZ/u2)
   liquibase:
     change-log: classpath:db/changelog/db.changelog-master.yaml

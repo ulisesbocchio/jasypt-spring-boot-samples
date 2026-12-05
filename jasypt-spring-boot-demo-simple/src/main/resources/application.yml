@@ -4,7 +4,7 @@ jasypt:
         skip-property-sources: org.springframework.boot.env.RandomValuePropertySource
 
 user2: uli
-defaultPassword2: ENC(DbG1GppXOsFa2G69PnmADvQFI3esceEhJYbaEIKCcEO5C85JEqGAhfcjFMGnoRFf)
+defaultPassword2: ENC(pXGxV6IkpFPwCfLrqnpbx6RvU8TLVZnT0k3EF7qNbnYOX2WHgBhHTukkqCijtmWU)
 # works with @EnableEncryptableProperties and StandardEncryptableEnvironment
 endpoint2: https://${user2}:${defaultPassword2}@localhost:30000
 

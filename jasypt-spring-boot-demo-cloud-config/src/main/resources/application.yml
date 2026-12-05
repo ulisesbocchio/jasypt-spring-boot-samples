@@ -3,7 +3,7 @@ jasypt:
         password: ${JASYPT_ENCRYPTOR_PASSWORD:}
 
 userprop: uli
-defaultPassword: ENC(Zu51R5wTUaBbhJJoj8usPJ+h3Rd4Mw8qU1NxqOtSPJM0nZaYhhdpndWp1xcEdvsr)
+defaultPassword: ENC(9Q4F6fyqYa2hri82NW+XQV5DJ4fP3iwBDGtMnhwsy5qQE7jD6/BWU9jtZg+1Qi81)
 # works with @EnableEncryptableProperties and StandardEncryptableEnvironment
 endpoint: https://${userprop}:${defaultPassword}@localhost:30000
 
