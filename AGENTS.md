@@ -27,12 +27,13 @@ This repository is the application-level integration-test suite for `jasypt-spri
 - Preserve the compiler's annotation-processor configuration and Surefire's `--add-opens` for `java.lang` and `java.util`: JUnit Pioneer tests modify environment variables on modern JDKs.
 
 ## Sample map
-There are currently 24 modules, listed in the root POM.
+There are currently 25 modules, listed in the root POM.
 
 - `jasypt-spring-boot-demo-simple-starter`: useful first example of starter integration and encrypted values consumed through Spring; no external database/server required.
 - `jasypt-spring-boot-demo-simple`: minimal annotation-based integration.
 - `jasypt-spring-boot-demo`: broader integration, including property files/YAML, configuration binding, and custom configuration.
 - `jasypt-spring-boot-demo-custom-*`: detector, resolver, resolver bean, prefix/suffix, custom encryptor, GCM, and no-starter extension points.
+- `jasypt-spring-boot-demo-custom-encryptor-component`: constructor-injected encryptor component, type-based injection, and encrypted environment-variable integration.
 - `jasypt-spring-boot-demo-simple-asymmetric` and `jasypt-spring-boot-demo-simple-asymmetric-der`: asymmetric key formats.
 - `jasypt-spring-boot-demo-ivgenerator` and `jasypt-spring-boot-demo-simple-ivgenerator`: IV generation.
 - `jasypt-spring-boot-demo-indirect-password` and `jasypt-spring-boot-demo-no-password`: alternate secret/configuration paths.
