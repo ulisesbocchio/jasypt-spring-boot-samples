@@ -36,6 +36,7 @@
         <module>jasypt-spring-boot-demo-db-h2</module>
         <module>jasypt-spring-boot-demo-indirect-password</module>
         <module>jasypt-spring-boot-demo-ivgenerator</module>
+        <module>jasypt-spring-boot-demo-logging</module>
         <module>jasypt-spring-boot-demo-no-password</module>
         <module>jasypt-spring-boot-demo-simple</module>
         <module>jasypt-spring-boot-demo-simple-asymmetric</module>
