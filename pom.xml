@@ -28,6 +28,7 @@
         <module>jasypt-spring-boot-demo-cloud-config-embedded</module>
         <module>jasypt-spring-boot-demo-custom-detector</module>
         <module>jasypt-spring-boot-demo-custom-encryptor</module>
+        <module>jasypt-spring-boot-demo-custom-encryptor-component</module>
         <module>jasypt-spring-boot-demo-custom-encryptor-gcm</module>
         <module>jasypt-spring-boot-demo-custom-encryptor-no-starter</module>
         <module>jasypt-spring-boot-demo-custom-prefix-suffix</module>
