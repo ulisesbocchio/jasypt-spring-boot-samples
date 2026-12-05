@@ -1,6 +1,5 @@
 package demo;
 
-import com.ulisesbocchio.jasyptspringboot.detector.DefaultPropertyDetector;
 import com.ulisesbocchio.jasyptspringboot.environment.StandardEncryptableEnvironment;
 import org.junit.jupiter.api.Test;
 import org.junitpioneer.jupiter.SetSystemProperty;
@@ -33,7 +32,7 @@ public class CustomPrefixSuffixDemoApplicationTest {
                     public void setEnvironment(ConfigurableEnvironment environment) {
                         String password = System.getProperty("jasypt.encryptor.password");
                         org.springframework.util.Assert.notNull(password, "Encryption password must be provided!");
-                        super.setEnvironment(StandardEncryptableEnvironment.builder().detector(new DefaultPropertyDetector("ENC@[", "]")).build());
+                        super.setEnvironment(new StandardEncryptableEnvironment());
                     }
 
                 };
