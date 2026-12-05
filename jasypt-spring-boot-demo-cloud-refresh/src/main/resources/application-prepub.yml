@@ -6,4 +6,4 @@ jasypt:
 
 demo:
   # "prepub-api-key", encrypted with the prepub password
-  api-key: ENC(FPnY/7eNk7H8TaYMhpneHt0tPjpKENwY/Jv41ZjfEcxFwiwQi85XNAaFXkmG9z9F)
+  api-key: ENC(SrVk+vTrZfTaElCLKjdOFvCRLOiN4LsdEnsVGQx0m4tnfxxf0XFYrrGo2FysKTL6)
