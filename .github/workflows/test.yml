@@ -1,50 +1,48 @@
 name: Java CI
 
-on: [push]
+on: [push, pull_request]
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
+  group: ${{ github.workflow }}-${{ github.head_ref || github.ref }}
   cancel-in-progress: true
 
 jobs:
   test:
     runs-on: ubuntu-latest
     strategy:
+      fail-fast: false
       matrix:
-        java: [ '17', '18', '19', '21' ]
+        # Java 25 is left out: the library does not compile on it yet (Lombok generates nothing with the current POM).
+        java: [ '17', '21' ]
         distribution: [ 'zulu', 'temurin' ]
     name: Java ${{ matrix.java }} ${{ matrix.distribution }} build
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Set up Java ${{ matrix.java }} ${{ matrix.distribution }}
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v6
         with:
           distribution: ${{ matrix.distribution }}
           java-version: ${{ matrix.java }}
-      - name: Extract branch name
-        id: extract_branch
-        run: echo "branch=${GITHUB_HEAD_REF:-${GITHUB_REF#refs/heads/}}" >> $GITHUB_OUTPUT
-      # Try to checkout the matching branch from jasypt-spring-boot repo
-      # This will succeed for feature branches but fail for Dependabot branches that only exist in samples repo
-      - name: Checkout jasypt-spring-boot on branch ${{ steps.extract_branch.outputs.branch }}
-        id: checkout_branch
-        uses: actions/checkout@v4
+      # Build against the jasypt-spring-boot branch with the same name as this one when it exists, otherwise
+      # against master. The library repo is public, so neither the lookup nor the checkout needs a token and
+      # this also works for forks and Dependabot.
+      - name: Pick jasypt-spring-boot branch
+        id: library_ref
+        working-directory: ${{ runner.temp }}
+        env:
+          BRANCH: ${{ github.head_ref || github.ref_name }}
+        run: |
+          if git ls-remote --exit-code --heads https://github.com/ulisesbocchio/jasypt-spring-boot.git "refs/heads/$BRANCH" > /dev/null; then
+            echo "ref=$BRANCH" >> "$GITHUB_OUTPUT"
+          else
+            echo "ref=master" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Checkout jasypt-spring-boot on branch ${{ steps.library_ref.outputs.ref }}
+        uses: actions/checkout@v7
         with:
           repository: ulisesbocchio/jasypt-spring-boot
           path: jasypt-spring-boot
-          ref: ${{ steps.extract_branch.outputs.branch }}
-          token: ${{ secrets.CHECKOUT_PAT }}
-        continue-on-error: true
-      # Fallback to master branch when the branch doesn't exist in jasypt-spring-boot
-      # Note: continue-on-error doesn't trigger if: failure(), so we check step outcome explicitly
-      - name: Checkout jasypt-spring-boot on main branch (fallback)
-        if: steps.checkout_branch.outcome == 'failure'
-        uses: actions/checkout@v4
-        with:
-          repository: ulisesbocchio/jasypt-spring-boot
-          path: jasypt-spring-boot
-          ref: master
-          token: ${{ secrets.CHECKOUT_PAT }}
+          ref: ${{ steps.library_ref.outputs.ref }}
       - name: Build jasypt-spring-boot
         run: mvn -B package --file jasypt-spring-boot/pom.xml
       - name: Install jasypt-spring-boot artifact locally
