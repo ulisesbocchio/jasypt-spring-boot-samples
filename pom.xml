@@ -17,7 +17,7 @@
         <spring.cloud.version>2026.0.0</spring.cloud.version>
         <maven.compiler.version>3.16.0</maven.compiler.version>
         <start-class>Application</start-class>
-        <jasypt.spring.boot.version>6.0.0-SNAPSHOT</jasypt.spring.boot.version>
+        <jasypt.spring.boot.version>6.0.0</jasypt.spring.boot.version>
         <junit-pioneer.version>2.3.0</junit-pioneer.version>
     </properties>
 

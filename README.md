@@ -4,9 +4,12 @@ Application-level integration tests and sample apps for jasypt-spring-boot.
 
 ## Building and running the tests
 
-The samples use Spring Boot 4.2 and Java 17 or later. Development samples can contain regression tests for unreleased
-library fixes. To test the current development code with a sibling library checkout, build/install it first and pass
-its exact version:
+The samples use Spring Boot 4.2 and Java 17 or later, and pin Jasypt Spring Boot **6.0.0** (library, starter and Maven
+plugin) from Maven Central. Build and test the released integration examples with `mvn package`.
+Existing ciphertext from older defaults needs the library's
+[6.0 migration guide](https://github.com/ulisesbocchio/jasypt-spring-boot/blob/jasypt-spring-boot-parent-6.0.0/README.md#upgrading-encrypted-values-to-60).
+
+To test current development code with a sibling library checkout, build/install it first and pass its exact version:
 
 ```bash
 mvn -f ../jasypt-spring-boot/pom.xml install
@@ -14,8 +17,8 @@ LIBRARY_VERSION=$(mvn -q -f ../jasypt-spring-boot/pom.xml help:evaluate -Dexpres
 mvn test "-Djasypt.spring.boot.version=$LIBRARY_VERSION"
 ```
 
-For a specific compatible release, pass its version instead. Without an override, Maven uses the release pinned in
-the root POM; that older version may not satisfy new regression tests:
+For another compatible release, pass its version instead. Without an override, Maven uses 6.0.0 from the root POM.
+Future development samples can contain regressions requiring a newer library build:
 
 ```bash
 mvn test -Djasypt.spring.boot.version=<version>
