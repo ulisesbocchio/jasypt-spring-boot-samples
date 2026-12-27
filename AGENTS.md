@@ -27,7 +27,7 @@ This repository is the application-level integration-test suite for `jasypt-spri
 - Preserve the compiler's annotation-processor configuration and Surefire's `--add-opens` for `java.lang` and `java.util`: JUnit Pioneer tests modify environment variables on modern JDKs.
 
 ## Sample map
-There are currently 27 modules, listed in the root POM.
+There are currently 28 modules, listed in the root POM.
 
 - `jasypt-spring-boot-demo-simple-starter`: useful first example of starter integration and encrypted values consumed through Spring; no external database/server required.
 - `jasypt-spring-boot-demo-simple`: minimal annotation-based integration.
@@ -39,6 +39,7 @@ There are currently 27 modules, listed in the root POM.
 - `jasypt-spring-boot-demo-indirect-password` and `jasypt-spring-boot-demo-no-password`: alternate secret/configuration paths.
 - `jasypt-spring-boot-demo-logging`: early logging initialization, reset behavior, and logging integration.
 - `jasypt-spring-boot-demo-db-h2`: embedded H2 datasource integration.
+- `jasypt-spring-boot-demo-redisson`: real Redisson Spring Boot 4 starter auto-configuration consuming multi-line `spring.redis.redisson.config` with embedded `ENC(...)` fragments (`jasypt.encryptor.property.decrypt-embedded=true`).
 - `jasypt-spring-boot-demo-web`, `jasypt-spring-boot-demo-web-secure`, `jasypt-spring-boot-demo-web-secure-custom-resolver`, and `jasypt-spring-boot-demo-tomcat-ssl`: HTTP, security, and SSL integration.
 - `jasypt-spring-boot-demo-cloud-config`: standalone Cloud Config workflow includes Docker Compose configuration. Read its README before launching services.
 - `jasypt-spring-boot-demo-cloud-config-embedded`: separate embedded Cloud Config example.
