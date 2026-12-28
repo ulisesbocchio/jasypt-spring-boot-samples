@@ -1,23 +1,39 @@
-# Sample App using `jasypt-spring-boot-starter` dependency
+[← Sample Catalog](../README.md#sample-catalog) · [Library Guide: PBE Encryption](https://github.com/ulisesbocchio/jasypt-spring-boot/blob/master/docs/encryption-modes.md#3-password-based-encryption-pbe)
 
- ## Asymmetric Encryption
- 
- This app showcases the usage of asymmetric encryption/decryption using PBEWITHHMACSHA512ANDAES_256
- 
-## Encryptable Property Sources enabled by:
+# Programmatic `SimplePBEByteEncryptor` Demo (`jasypt-spring-boot-demo-simple-ivgenerator`)
 
-In `pom.xml`:
+Demonstrates configuring a custom `SimplePBEByteEncryptor` / `SimplePBEStringEncryptor` bean with `PBEWITHHMACSHA512ANDAES_256`.
 
-```xml
-    <dependency>
-        <groupId>com.github.ulisesbocchio</groupId>
-        <artifactId>jasypt-spring-boot-starter</artifactId>
-        <version>1.10</version>
-    </dependency>
+- **Dependency:** `jasypt-spring-boot-starter`
+- **Activation:** Automatic via Spring Boot auto-configuration + custom `@Bean("encryptorBean")`
+- **Key Files:** [`SimplePBEWITHHMACSHA512ANDAES_256DemoApplication.java`](src/main/java/demo/SimplePBEWITHHMACSHA512ANDAES_256DemoApplication.java), [`application.yml`](src/main/resources/application.yml), [`encrypted.properties`](src/main/resources/encrypted.properties)
 
+## What It Demonstrates
+
+Instead of relying on property-driven encryptor creation, `SimplePBEWITHHMACSHA512ANDAES_256DemoApplication` defines a custom `StringEncryptor` bean wired via `jasypt.encryptor.bean: encryptorBean`:
+
+```java
+@Bean("encryptorBean")
+StringEncryptor encryptorBean(Environment environment) {
+    SimplePBEByteEncryptor encryptor = new SimplePBEByteEncryptor();
+    encryptor.setPassword(environment.getRequiredProperty("jasypt.encryptor.password"));
+    encryptor.setSaltGenerator(new RandomSaltGenerator());
+    encryptor.setIterations(1000);
+    encryptor.setAlgorithm("PBEWITHHMACSHA512ANDAES_256");
+    return new SimplePBEStringEncryptor(encryptor);
+}
 ```
-The starter jar has a `spring.factories` definition that Spring Boot uses to bootstrap Autoconfiguration. The autoconfiguration
- simply loads the `@EnableEncryptableProperties` annotation that decorates all property sources in the Spring `Environment` to be
- encryptable.
- 
- 
+
+## Running Tests
+
+```bash
+mvn -B -ntp -pl jasypt-spring-boot-demo-simple-ivgenerator -am test
+```
+
+## Running the Application
+
+```bash
+JASYPT_ENCRYPTOR_PASSWORD=password mvn -f jasypt-spring-boot-demo-simple-ivgenerator/pom.xml spring-boot:run
+```
+
+> Uses bundled synthetic demo values; the runner intentionally logs decrypted demo output for verification.

@@ -1,79 +1,32 @@
-# Main Demo App
+[← Sample Catalog](../README.md#sample-catalog) · [Library Guide: Getting Started](https://github.com/ulisesbocchio/jasypt-spring-boot/blob/master/docs/getting-started.md)
 
-This app showcases a bunch of different features.
+# Main Demo Application (`jasypt-spring-boot-demo`)
 
-## Use of `@EnableEncryptableProperties`
+Broad integration sample exercising multiple Spring property mechanisms together with `jasypt-spring-boot`.
 
-`DemoApplication.java` declares a `@EnableEncryptableProperties` annotation that bootstraps `jasypt-spring-boot` declaratively
-and enables property encryption across the entire Spring Environment.
+- **Dependency:** `jasypt-spring-boot`
+- **Activation:** `@EnableEncryptableProperties`
+- **Key Files:** [`DemoApplication.java`](src/main/java/demo/DemoApplication.java), [`ItemConfig.java`](src/main/java/demo/ItemConfig.java), [`application.yml`](src/main/resources/application.yml), [`testConfig.xml`](src/main/resources/testConfig.xml)
 
-```java
-@EnableEncryptableProperties
-public class DemoApplication {
+## What It Demonstrates
 
-}
+- **`@EnableEncryptableProperties`:** Bootstraps decryption across the entire Spring `Environment` without the starter jar.
+- **`@PropertySource` & `@EncryptablePropertySource`:** Loads encrypted `.properties` files (`encrypted.properties`, `encrypted2.properties`) and an encrypted YAML file (`encrypted3.yml`), plus an optional missing resource (`ignoreResourceNotFound = true` in `TestConfig`).
+- **`@ConfigurationProperties`:** Binds encrypted values from `application.yml` into `ItemConfig` (`@EnableConfigurationProperties(ItemConfig.class)`).
+- **`@ImportResource`:** Resolves encrypted properties referenced inside Spring XML bean definitions (`classpath:/testConfig.xml`).
+- **`@Value` & Custom Encryptor Bean:** Injects decrypted values into `SimpleBean` and `MyService` using a custom `@Bean("encryptorBean")` configured via `jasypt.encryptor.bean`.
+
+## Running Tests
+
+```bash
+mvn -B -ntp -pl jasypt-spring-boot-demo -am test
 ```
 
-## Use of `@EncryptablePropertySource`
+## Running the Application
 
-`DemoApplication.java` declares a few `@EncryptablePropertySource` annotations that load encryption-capable property sources.
-
-```java
-@EncryptablePropertySource(name = "EncryptedProperties2", value = "classpath:encrypted2.properties")
-@EncryptablePropertySource(name = "EncryptedProperties3", value = "classpath:encrypted3.yml")
-public class DemoApplication {
-
-}
+```bash
+FOO_BAR='ENC(nrmZtkF7T0kjG/VodDvBw93Ct8EgjCA+)' \
+mvn -f jasypt-spring-boot-demo/pom.xml spring-boot:run
 ```
 
-In this scenario is not strictly necessary since `@EnableEncryptableProperties` already decorates all property sources, so
-when using `@EnableEncryptableProperties` (Or the starter jar) you can load encryption-capable properties with Spring's
-`@PropertySource` annotation. 
-
-## Use of `@PropertySource`
-
-`DemoApplication.java` declares a `@PropertySource` annotations that loads an encryption-capable property source.
-
-```java
-@PropertySource(name = "EncryptedProperties", value = "classpath:encrypted.properties")
-public class DemoApplication {
-
-}
-```
-
-As mentioned above, the fact that we're using `@EnableEncryptableProperties`, it already decorates all property sources, so
-when using `@EnableEncryptableProperties` (Or the starter jar) you can load encryption-capable properties with Spring's
- `@PropertySource` annotation. 
-
-## Use of `@EnableConfigurationProperties`
-
-`DemoApplication.java` declares a `@EnableConfigurationProperties` that allows `ItemConfig` to be populated from the environment.
-
-`jasypt-spring-boot` works seamlessly with this annotation also so you can define your `@ConfigurationProperties` annotated classes
-that contain references to encrypted properties.
-
-```java
-@EnableConfigurationProperties(ItemConfig.class)
-public class DemoApplication {
-
-}
-```
-
-## Use of `@ImportResource`
-
-`DemoApplication.java` declares a `@ImportResource` that allows `testConfig.xml` to be loaded.
-
-`jasypt-spring-boot` works seamlessly with this annotation also so you can import your `XML` that contains references to encrypted
-properties.
-
-```java
-@ImportResource("classpath:/testConfig.xml")
-public class DemoApplication {
-
-}
-```
-
-## Use of `@Value`
-
-`SimpleBean.java` and `MyService.java` both use the `@Value` annotation to inject decrypted versions of the encrypted
- properties present on the configuration files.
+> Uses bundled synthetic demo values; the runner intentionally logs decrypted demo output for verification.

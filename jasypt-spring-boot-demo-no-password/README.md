@@ -1,16 +1,25 @@
-# Sample App using `@EncryptablePropertySource and @EncryptablePropertySources`
+[← Sample Catalog](../README.md#sample-catalog) · [Library Guide: Passing the Master Password](https://github.com/ulisesbocchio/jasypt-spring-boot/blob/master/docs/getting-started.md#passing-the-master-password-safely)
 
-## Encryptable Property Sources:
+# No-Password Demo (`jasypt-spring-boot-demo-no-password`)
 
-In class `NoPasswordDemoApplication.java`:
+Verifies that an application with `jasypt-spring-boot` enabled starts cleanly without `jasypt.encryptor.password` when no `ENC(...)` properties are present.
 
-```java
-    @SpringBootApplication
-    @EnableEncryptableProperties
-    public class NoPasswordDemoApplication implements CommandLineRunner {
-     ...
-    }
+- **Dependency:** `jasypt-spring-boot`
+- **Activation:** `@EnableEncryptableProperties` + `StandardEncryptableEnvironment`
+- **Key Files:** [`NoPasswordDemoApplication.java`](src/main/java/demo/NoPasswordDemoApplication.java), [`application.yml`](src/main/resources/application.yml)
 
+## What It Demonstrates
+
+Because the default encryptor is initialized lazily, omitting `jasypt.encryptor.password` (or leaving `${JASYPT_ENCRYPTOR_PASSWORD:}` blank) does not fail application startup or tests unless an actual `ENC(...)` property needs to be decrypted.
+
+## Running Tests
+
+```bash
+mvn -B -ntp -pl jasypt-spring-boot-demo-no-password -am test
 ```
-The jasypt encryptor password is not set and it does not break the application nor the tests because there is no ENC()
-decorated property in any of the config files (application.yml)
+
+## Running the Application
+
+```bash
+mvn -f jasypt-spring-boot-demo-no-password/pom.xml spring-boot:run
+```

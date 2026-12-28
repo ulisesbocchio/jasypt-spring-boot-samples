@@ -1,52 +1,37 @@
-# Sample App with Custom `EncryptablePropertyDetector`
+[← Sample Catalog](../README.md#sample-catalog) · [Library Guide: Custom Detector](https://github.com/ulisesbocchio/jasypt-spring-boot/blob/master/docs/customization.md#custom-encryptablepropertydetector-bean)
 
-## Custom Property Detector:
+# Custom `EncryptablePropertyDetector` Demo (`jasypt-spring-boot-demo-custom-detector`)
 
-In class `CustomDetectorDemoApplication.java`:
+Demonstrates implementing a custom `EncryptablePropertyDetector` (matching an `ENC@` prefix with no suffix) and wiring it into `StandardEncryptableEnvironment`.
 
-```java
-    @Bean(name = "encryptablePropertyDetector")
-    public EncryptablePropertyDetector encryptablePropertyDetector() {
-        return new MyEncryptablePropertyDetector();
-    }
+- **Dependency:** `jasypt-spring-boot-starter`
+- **Activation:** `StandardEncryptableEnvironment.builder().detector(...)`
+- **Key Files:** [`CustomDetectorDemoApplication.java`](src/main/java/demo/CustomDetectorDemoApplication.java), [`MyEncryptablePropertyDetector.java`](src/main/java/demo/MyEncryptablePropertyDetector.java), [`application.yml`](src/main/resources/application.yml), [`encrypted.properties`](src/main/resources/encrypted.properties)
 
-    private static class MyEncryptablePropertyDetector implements EncryptablePropertyDetector {
-        @Override
-        public boolean isEncrypted(String value) {
-            if (value != null) {
-                return value.startsWith("ENC@");
-            }
-            return false;
-        }
+## What It Demonstrates
 
-        @Override
-        public String unwrapEncryptedValue(String value) {
-            return value.substring("ENC@".length());
-        }
-    }
+- `MyEncryptablePropertyDetector` detects values starting with `"ENC@"` and strips that prefix in `unwrapEncryptedValue(String)`.
+- `CustomDetectorDemoApplication` registers the detector early on `StandardEncryptableEnvironment`:
+  ```java
+  new SpringApplicationBuilder()
+          .environment(StandardEncryptableEnvironment.builder()
+                  .detector(new MyEncryptablePropertyDetector())
+                  .build())
+          .sources(CustomDetectorDemoApplication.class)
+          .run(args);
+  ```
+- Note: For standard applications that do not need early-bootstrap decryption, exposing a `@Bean(name = "encryptablePropertyDetector")` works without a custom `Environment`.
 
-```
-This detector basically looks for a `prefix` only. The String `"ENC@"`.
-The properties in the `YAML` and `properties` resources that are encrypted thereby start with `"ENC@`.
-
-## Custom Environment
-
-This app also showcases early initialization property encryption with a custom `Environment`:
-
-```java
-        new SpringApplicationBuilder()
-                .environment(new EncryptableEnvironment(new StandardEnvironment(), new MyEncryptablePropertyDetector()))
-                .sources(CustomDetectorDemoApplication.class).run(args);
-```
-
-## Run
+## Running Tests
 
 ```bash
-JASYPT_ENCRYPTOR_PASSWORD=password mvn spring-boot:run
-```
-or
-```bash
-mvn clean install && JASYPT_ENCRYPTOR_PASSWORD=password java -jar target/jasypt-spring-boot-demo-custom-detector-0.1-SNAPSHOT.jar
+mvn -B -ntp -pl jasypt-spring-boot-demo-custom-detector -am test
 ```
 
-**This is not required in most scenarios**
+## Running the Application
+
+```bash
+JASYPT_ENCRYPTOR_PASSWORD=password mvn -f jasypt-spring-boot-demo-custom-detector/pom.xml spring-boot:run
+```
+
+> Uses bundled synthetic demo values; the runner intentionally logs decrypted demo output for verification.

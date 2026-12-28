@@ -1,37 +1,47 @@
-# Sample App with Custom `jasypt.encryptor.property.prefix` and `jasypt.encryptor.property.suffix`
+[← Sample Catalog](../README.md#sample-catalog) · [Library Guide: Custom Prefix & Suffix](https://github.com/ulisesbocchio/jasypt-spring-boot/blob/master/docs/customization.md#custom-delimiters-only)
 
-## Custom property prefix/suffix:
+# Custom Prefix & Suffix Demo (`jasypt-spring-boot-demo-custom-prefix-suffix`)
 
-In `application.yml`:
+Demonstrates customizing the encrypted property delimiters (`ENC@[` and `]`) via configuration properties and verifying them with both starter auto-configuration and `StandardEncryptableEnvironment`.
 
-```YAML
-    jasypt:
-      encryptor:
-        property:
-          prefix: "ENC@["
-          suffix: "]"
+- **Dependency:** `jasypt-spring-boot-starter`
+- **Activation:** Automatic via Spring Boot auto-configuration (and `StandardEncryptableEnvironment` in `CustomPrefixSuffixCustomEnvironmentTest`)
+- **Key Files:** [`CustomPrefixSuffixDemoApplication.java`](src/main/java/demo/CustomPrefixSuffixDemoApplication.java), [`application.yml`](src/main/resources/application.yml), [`encrypted.properties`](src/main/resources/encrypted.properties)
+
+## What It Demonstrates
+
+`application.yml` overrides the default `ENC(...)` wrapper:
+
+```yaml
+jasypt:
+  encryptor:
+    property:
+      prefix: "ENC@["
+      suffix: "]"
 ```
-This configuration basically looks for the provided `prefix` and `suffix`.
-The properties in the `YAML` and `properties` resources that are encrypted thereby start with `"ENC@[` and end with `"]"`.
 
-## Custom Environment
+Properties in `application.yml` and `encrypted.properties` therefore use `ENC@[...]` instead of `ENC(...)`.
 
-This app also showcases early initialization property encryption with a custom `Environment`:
+### Custom Environment Note
+
+`StandardEncryptableEnvironment` also reads `prefix` and `suffix` from `application.yml`, with or without an active profile (`CustomPrefixSuffixCustomEnvironmentTest` covers both). Environment variables are the exception: Spring Boot reads them before loading `application.yml`, so to decrypt an encrypted environment variable in a custom environment, pass `prefix` and `suffix` as system properties, command-line arguments, or environment variables — or configure the detector explicitly:
 
 ```java
-        new SpringApplicationBuilder()
-                .environment(new StandardEncryptableEnvironment())
-                .sources(CustomPrefixSuffixDemoApplication.class).run(args);
+StandardEncryptableEnvironment.builder()
+        .detector(new DefaultPropertyDetector("ENC@[", "]"))
+        .build();
 ```
 
-The custom environment reads the `prefix` and `suffix` from `application.yml` too, with or without an active profile
-(`CustomPrefixSuffixCustomEnvironmentTest` starts the app both ways). Environment variables
-are the exception: Spring Boot reads them before it loads `application.yml`, so to have an encrypted environment variable
-decrypted by a custom environment, set the prefix and suffix as system properties, command line arguments or environment
-variables, or pass the detector to the environment:
+## Running Tests
 
-```java
-        StandardEncryptableEnvironment.builder().detector(new DefaultPropertyDetector("ENC@[", "]")).build()
+```bash
+mvn -B -ntp -pl jasypt-spring-boot-demo-custom-prefix-suffix -am test
 ```
 
-**This is not required in most scenarios**
+## Running the Application
+
+```bash
+JASYPT_ENCRYPTOR_PASSWORD=password mvn -f jasypt-spring-boot-demo-custom-prefix-suffix/pom.xml spring-boot:run
+```
+
+> Uses bundled synthetic demo values; the runner intentionally logs decrypted demo output for verification.
