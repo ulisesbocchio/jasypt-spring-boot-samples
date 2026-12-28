@@ -21,7 +21,7 @@ This repository is the application-level integration-test suite for `jasypt-spri
 
 ## Toolchain and dependency pairing
 - Multi-module Maven build with Java release 17. CI covers Java 17, 21, and 25 on Zulu and Temurin.
-- The parent pins released Jasypt Spring Boot `6.0.0`. Read the POM for current values; CI can override it with the exact selected library build.
+- The parent pins released Jasypt Spring Boot `6.2.0`. Read the POM for current values; CI can override it with the exact selected library build.
 - A sibling library checkout does not automatically replace the released dependency. Install the library and pass `-Djasypt.spring.boot.version=<installed-version>`.
 - Keep dependency versions managed in the parent. Do not pin a local snapshot in committed POMs merely to validate a paired change.
 - Preserve the compiler's annotation-processor configuration and Surefire's `--add-opens` for `java.lang` and `java.util`: JUnit Pioneer tests modify environment variables on modern JDKs.

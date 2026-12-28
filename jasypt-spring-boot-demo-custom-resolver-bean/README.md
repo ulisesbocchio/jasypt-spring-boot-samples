@@ -1,63 +1,30 @@
-# Sample App with Custom `EncryptablePropertyResolver` Bean
+[← Sample Catalog](../README.md#sample-catalog) · [Library Guide: Custom Resolver](https://github.com/ulisesbocchio/jasypt-spring-boot/blob/master/docs/customization.md#custom-encryptablepropertyresolver)
 
-## Custom Property Resolver:
+# Custom `EncryptablePropertyResolver` Bean Demo (`jasypt-spring-boot-demo-custom-resolver-bean`)
 
-In class `ResolverConfig.java`:
+Demonstrates registering a custom `EncryptablePropertyResolver` as a Spring `@Bean`, combining it with property-name filtering (`include-names`) and `RefreshScopeRefreshedEvent`.
 
-```java
-    @Configuration
-    public class ResolverConfig {
-        @Bean(name="encryptablePropertyResolver")
-        EncryptablePropertyResolver encryptablePropertyResolver(@Value("${jasypt.encryptor.password}") String password) {
-            return new MyEncryptablePropertyResolver(password.toCharArray());
-        }
-    }
+- **Dependency:** `jasypt-spring-boot-starter`
+- **Activation:** Automatic via Spring Boot auto-configuration + `@Bean("encryptablePropertyResolver")`
+- **Key Files:** [`CustomResolverBeanDemoApplication.java`](src/main/java/demo/CustomResolverBeanDemoApplication.java), [`ResolverConfig.java`](src/main/java/demo/ResolverConfig.java), [`MyEncryptablePropertyResolver.java`](src/main/java/demo/MyEncryptablePropertyResolver.java), [`application.yml`](src/main/resources/application.yml), [`encrypted.properties`](src/main/resources/encrypted.properties)
 
-```
-```java
-    class MyEncryptablePropertyResolver implements EncryptablePropertyResolver {
-    
-    
-        private final PooledPBEStringEncryptor encryptor;
-    
-        public MyEncryptablePropertyResolver(char[] password) {
-            this.encryptor = new PooledPBEStringEncryptor();
-            SimpleStringPBEConfig config = new SimpleStringPBEConfig();
-            config.setPasswordCharArray(password);
-            config.setAlgorithm("PBEWithMD5AndDES");
-            config.setKeyObtentionIterations("1000");
-            config.setPoolSize(1);
-            config.setProviderName("SunJCE");
-            config.setSaltGeneratorClassName("org.jasypt.salt.RandomSaltGenerator");
-            config.setStringOutputType("base64");
-            encryptor.setConfig(config);
-        }
-    
-        @Override
-        public String resolvePropertyValue(String value) {
-            if (value != null && value.startsWith("{cipher}")) {
-                return encryptor.decrypt(value.substring("{cipher}".length()));
-            }
-            return value;
-        }
-    }
+## What It Demonstrates
 
-```
-This resolver basically looks for a `prefix` only, the String `"{cipher}"` and initializes it's own Encryptor internally.
-The properties in the `YAML` and `properties` resources that are encrypted thereby start with `"{cipher}`.
+- `ResolverConfig` exposes `@Bean(name = "encryptablePropertyResolver")` injecting `${jasypt.encryptor.password}`.
+- `MyEncryptablePropertyResolver` decrypts values prefixed with `"{cipherr}"`.
+- `application.yml` restricts decryption to matching property names using `jasypt.encryptor.property.filter.include-names: [^secret2.*]` (so `secret2.property` is decrypted while `secret.property` is left untouched).
+- `CustomResolverBeanDemoApplication` publishes a `RefreshScopeRefreshedEvent` and verifies property resolution continues working cleanly after refresh.
 
-Note here that even though a Jasypt `StringEncryptor` was used, you can provide any other library/encryption method of your choice.
+## Running Tests
 
-## Custom Environment
-
-This app also showcases early initialization property encryption with a custom `Environment`:
-
-```java
-        String password = System.getProperty("jasypt.encryptor.password");
-        Assert.notNull(password, "Encryption password must be provided!");
-        new SpringApplicationBuilder()
-                .environment(new EncryptableEnvironment(new StandardEnvironment(), new MyEncryptablePropertyResolver(password.toCharArray())))
-                .sources(CustomResolverDemoApplication.class).run(args);
+```bash
+mvn -B -ntp -pl jasypt-spring-boot-demo-custom-resolver-bean -am test
 ```
 
-**This is not required in most scenarios**
+## Running the Application
+
+```bash
+JASYPT_ENCRYPTOR_PASSWORD=password mvn -f jasypt-spring-boot-demo-custom-resolver-bean/pom.xml spring-boot:run
+```
+
+> Uses bundled synthetic demo values; the runner intentionally logs decrypted demo output for verification.

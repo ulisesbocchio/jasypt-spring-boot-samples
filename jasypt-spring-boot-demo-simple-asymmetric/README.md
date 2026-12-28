@@ -1,39 +1,39 @@
-# Sample App using `jasypt-spring-boot-starter` dependency
+[← Sample Catalog](../README.md#sample-catalog) · [Library Guide: Asymmetric RSA Encryption](https://github.com/ulisesbocchio/jasypt-spring-boot/blob/master/docs/encryption-modes.md#2-asymmetric-rsa--hybrid-encryption)
 
- ## Asymmetric Encryption
- 
- This app showcases the usage of asymmetric encryption/decryption using pair of PEM certificates
- 
-## Encryptable Property Sources enabled by:
+# Asymmetric PEM Demo (`jasypt-spring-boot-demo-simple-asymmetric`)
 
-In `pom.xml`:
+Demonstrates RSA asymmetric encryption/decryption using PEM-encoded keys with `jasypt-spring-boot-starter`.
 
-```xml
-    <dependency>
-        <groupId>com.github.ulisesbocchio</groupId>
-        <artifactId>jasypt-spring-boot-starter</artifactId>
-        <version>1.10</version>
-    </dependency>
+- **Dependency:** `jasypt-spring-boot-starter`
+- **Activation:** Automatic via Spring Boot auto-configuration
+- **Key Files:** [`SimpleAsymmetricDemoApplication.java`](src/main/java/demo/SimpleAsymmetricDemoApplication.java), [`application.yml`](src/main/resources/application.yml), [`encrypted.properties`](src/main/resources/encrypted.properties), [`privatekey.pem`](src/main/resources/privatekey.pem), [`publickey.pem`](src/main/resources/publickey.pem)
 
+## What It Demonstrates
+
+- Configures `jasypt.encryptor.privateKeyFormat: PEM` in `application.yml` and supplies the private key via `private-key-location` or `private-key-string` (inline PEM).
+- Tests verify relaxed property binding across camelCase, kebab-case, snake_case, and environment variables (`SimpleAsymmetricDemoApplicationCamelTest`, `KebabTest`, `SnakeTest`, `EnvTest`, and `SimpleEnvironmentVariableTest`).
+
+## Encrypting a Value with the Maven Plugin
+
+```bash
+mvn -f jasypt-spring-boot-demo-simple-asymmetric/pom.xml jasypt:encrypt-value \
+  -Dspring.config.location="file:jasypt-spring-boot-demo-simple-asymmetric/src/main/resources/application.yml" \
+  -Djasypt.encryptor.public-key-format="PEM" \
+  -Djasypt.encryptor.public-key-location="file:jasypt-spring-boot-demo-simple-asymmetric/src/main/resources/publickey.pem" \
+  -Djasypt.plugin.value="theValueYouWantToEncrypt"
 ```
-The starter jar has a `spring.factories` definition that Spring Boot uses to bootstrap Autoconfiguration. The autoconfiguration
- simply loads the `@EnableEncryptableProperties` annotation that decorates all property sources in the Spring `Environment` to be
- encryptable.
- 
- ## Custom Environment
- 
- This app also showcases early initialization property encryption with a custom `Environment`:
- 
- ```java
-         new SpringApplicationBuilder()
-                 .environment(new StandardEncryptableEnvironment())
-                 .sources(SimpleStarterDemoApplication.class).run(args);
- ```
- 
- **This is not required in most scenarios**
- 
- ## Test jasypt-maven-plugin encryption
- ```bash
-mvn jasypt:encrypt-value -Dspring.config.location="file:src/main/resources/application.yml" -Djasypt.encryptor.public-key-format="PEM" -Djasypt.encryptor.public-key-location="file:src/main/resources/publickey.pem" -Djasypt.plugin.value="theValueYouWantToEncrypt"
- ```
- 
+
+## Running Tests
+
+```bash
+mvn -B -ntp -pl jasypt-spring-boot-demo-simple-asymmetric -am test
+```
+
+## Running the Application
+
+```bash
+mvn -f jasypt-spring-boot-demo-simple-asymmetric/pom.xml spring-boot:run \
+  -Dspring-boot.run.arguments="--jasypt.encryptor.private-key-location=classpath:privatekey.pem"
+```
+
+> Uses bundled synthetic demo keys and values; never commit real private keys to source control.

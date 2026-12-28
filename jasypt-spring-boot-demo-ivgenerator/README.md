@@ -1,23 +1,38 @@
-# Sample App using `jasypt-spring-boot-starter` dependency
+[← Sample Catalog](../README.md#sample-catalog) · [Library Guide: PBE Encryption](https://github.com/ulisesbocchio/jasypt-spring-boot/blob/master/docs/encryption-modes.md#3-password-based-encryption-pbe)
 
- ## Asymmetric Encryption
- 
- This app showcases the usage of asymmetric encryption/decryption using PBEWITHHMACSHA512ANDAES_256 from jasypt
- 
-## Encryptable Property Sources enabled by:
+# PBE with IV Generator Demo (`jasypt-spring-boot-demo-ivgenerator`)
 
-In `pom.xml`:
+Demonstrates property-driven `PBEWITHHMACSHA512ANDAES_256` encryption with `RandomIvGenerator` and custom `refreshed-event-classes`.
 
-```xml
-    <dependency>
-        <groupId>com.github.ulisesbocchio</groupId>
-        <artifactId>jasypt-spring-boot-starter</artifactId>
-        <version>1.10</version>
-    </dependency>
+- **Dependency:** `jasypt-spring-boot-starter`
+- **Activation:** Automatic via Spring Boot auto-configuration
+- **Key Files:** [`SimplePBEWITHHMACSHA512ANDAES_256DemoApplication.java`](src/main/java/demo/SimplePBEWITHHMACSHA512ANDAES_256DemoApplication.java), [`application.yml`](src/main/resources/application.yml), [`encrypted.properties`](src/main/resources/encrypted.properties)
 
+## What It Demonstrates
+
+Configures PBE with an explicit IV generator and cache-invalidation event class directly in `application.yml`:
+
+```yaml
+jasypt:
+  encryptor:
+    algorithm: PBEWITHHMACSHA512ANDAES_256
+    ivGeneratorClassname: org.jasypt.iv.RandomIvGenerator
+    refreshed-event-classes:
+      - org.springframework.boot.context.event.ApplicationStartedEvent
 ```
-The starter jar has a `spring.factories` definition that Spring Boot uses to bootstrap Autoconfiguration. The autoconfiguration
- simply loads the `@EnableEncryptableProperties` annotation that decorates all property sources in the Spring `Environment` to be
- encryptable.
- 
- 
+
+Both `secret.property` (loaded via `@PropertySource` in `TestConfig`) and `secret2.property` (`application.yml`) are decrypted and injected into `Environment` and `MyService`.
+
+## Running Tests
+
+```bash
+mvn -B -ntp -pl jasypt-spring-boot-demo-ivgenerator -am test
+```
+
+## Running the Application
+
+```bash
+JASYPT_ENCRYPTOR_PASSWORD=password mvn -f jasypt-spring-boot-demo-ivgenerator/pom.xml spring-boot:run
+```
+
+> Uses bundled synthetic demo values; the runner intentionally logs decrypted demo output for verification.

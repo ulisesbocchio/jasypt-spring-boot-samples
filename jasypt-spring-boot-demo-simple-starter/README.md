@@ -1,29 +1,39 @@
-# Sample App using `jasypt-spring-boot-starter` dependency
+[← Sample Catalog](../README.md#sample-catalog) · [Library Guide: Spring Boot Starter](https://github.com/ulisesbocchio/jasypt-spring-boot/blob/master/docs/getting-started.md#1-spring-boot-starter-recommended)
 
-## Encryptable Property Sources enabled by:
+# Simple Starter Demo (`jasypt-spring-boot-demo-simple-starter`)
 
-In `pom.xml`:
+Minimal example of integrating `jasypt-spring-boot-starter` with zero extra annotations.
+
+- **Dependency:** `jasypt-spring-boot-starter`
+- **Activation:** Automatic via Spring Boot auto-configuration
+- **Key Files:** [`SimpleStarterDemoApplication.java`](src/main/java/demo/SimpleStarterDemoApplication.java), [`TestConfig.java`](src/main/java/demo/TestConfig.java), [`application.yml`](src/main/resources/application.yml), [`encrypted.properties`](src/main/resources/encrypted.properties)
+
+## What It Demonstrates
+
+Adding `jasypt-spring-boot-starter` automatically enables encryptable properties across the entire Spring `Environment`:
 
 ```xml
-    <dependency>
-        <groupId>com.github.ulisesbocchio</groupId>
-        <artifactId>jasypt-spring-boot-starter</artifactId>
-        <version>1.10</version>
-    </dependency>
-
+<dependency>
+    <groupId>com.github.ulisesbocchio</groupId>
+    <artifactId>jasypt-spring-boot-starter</artifactId>
+    <version>${jasypt.spring.boot.version}</version>
+</dependency>
 ```
-The starter jar has a `spring.factories` definition that Spring Boot uses to bootstrap Autoconfiguration. The autoconfiguration
- simply loads the `@EnableEncryptableProperties` annotation that decorates all property sources in the Spring `Environment` to be
- encryptable.
- 
- ## Custom Environment
- 
- This app also showcases early initialization property encryption with a custom `Environment`:
- 
- ```java
-         new SpringApplicationBuilder()
-                 .environment(new StandardEncryptableEnvironment())
-                 .sources(SimpleStarterDemoApplication.class).run(args);
- ```
- 
- **This is not required in most scenarios**
+
+- `application.yml` configures `jasypt.encryptor.password: ${JASYPT_ENCRYPTOR_PASSWORD:}` and defines an encrypted property (`secret2.property`).
+- `TestConfig` loads `encrypted.properties` using Spring's standard `@PropertySource` — no `@EncryptablePropertySource` annotation is needed.
+- `MyService` injects both decrypted values via `@Value`, and `SimpleStarterDemoApplication` reads them from `Environment`.
+
+## Running Tests
+
+```bash
+mvn -B -ntp -pl jasypt-spring-boot-demo-simple-starter -am test
+```
+
+## Running the Application
+
+```bash
+JASYPT_ENCRYPTOR_PASSWORD=password mvn -f jasypt-spring-boot-demo-simple-starter/pom.xml spring-boot:run
+```
+
+> Uses bundled synthetic demo values; the runner intentionally logs decrypted demo output for verification.
