@@ -1,4 +1,4 @@
-[← Sample Catalog](../README.md#sample-catalog) · [Library Guide: Early-Lifecycle Rules](https://github.com/ulisesbocchio/jasypt-spring-boot/blob/master/docs/customization.md#important-early-lifecycle-rules)
+[← Sample Catalog](../README.md#sample-catalog) · [Library Guide: Early-Lifecycle Rules](https://github.com/ulisesbocchio/jasypt-spring-boot/blob/master/docs/how-to/custom-encryptor.md#4-key-early-lifecycle-rules)
 
 # Custom `StringEncryptor` Component Demo (`jasypt-spring-boot-demo-custom-encryptor-component`)
 

@@ -1,4 +1,4 @@
-[← Sample Catalog](../README.md#sample-catalog) · [Library Guide: Where Encrypted Properties Can Live](https://github.com/ulisesbocchio/jasypt-spring-boot/blob/master/docs/getting-started.md#where-encrypted-properties-can-live)
+[← Sample Catalog](../README.md#sample-catalog) · [Library Guide: Where Encrypted Properties Can Live](https://github.com/ulisesbocchio/jasypt-spring-boot/blob/master/docs/how-to/integration-modes.md#1-spring-boot-starter-recommended)
 
 # H2 Datasource & Spring Data JPA Demo (`jasypt-spring-boot-demo-db-h2`)
 

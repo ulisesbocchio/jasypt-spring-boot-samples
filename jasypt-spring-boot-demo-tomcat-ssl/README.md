@@ -1,4 +1,4 @@
-[← Sample Catalog](../README.md#sample-catalog) · [Library Guide: Custom Environment](https://github.com/ulisesbocchio/jasypt-spring-boot/blob/master/docs/getting-started.md#4-custom-environment-earliest-bootstrap--logback)
+[← Sample Catalog](../README.md#sample-catalog) · [Library Guide: Custom Environment](https://github.com/ulisesbocchio/jasypt-spring-boot/blob/master/docs/how-to/integration-modes.md#4-standardencryptableenvironment-earliest-bootstrap--logback)
 
 # Tomcat HTTPS / SSL Demo (`jasypt-spring-boot-demo-tomcat-ssl`)
 

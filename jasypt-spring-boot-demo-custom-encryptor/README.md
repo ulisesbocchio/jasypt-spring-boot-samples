@@ -1,4 +1,4 @@
-[← Sample Catalog](../README.md#sample-catalog) · [Library Guide: Custom `StringEncryptor`](https://github.com/ulisesbocchio/jasypt-spring-boot/blob/master/docs/customization.md#custom-stringencryptor-bean)
+[← Sample Catalog](../README.md#sample-catalog) · [Library Guide: Custom `StringEncryptor`](https://github.com/ulisesbocchio/jasypt-spring-boot/blob/master/docs/how-to/custom-encryptor.md)
 
 # Custom `StringEncryptor` Bean Demo (`jasypt-spring-boot-demo-custom-encryptor`)
 

@@ -1,4 +1,4 @@
-[← Sample Catalog](../README.md#sample-catalog) · [Library Guide: Custom Prefix & Suffix](https://github.com/ulisesbocchio/jasypt-spring-boot/blob/master/docs/customization.md#custom-delimiters-only)
+[← Sample Catalog](../README.md#sample-catalog) · [Library Guide: Custom Prefix & Suffix](https://github.com/ulisesbocchio/jasypt-spring-boot/blob/master/docs/how-to/custom-delimiters-and-resolvers.md#1-custom-prefix--suffix-eg-enc)
 
 # Custom Prefix & Suffix Demo (`jasypt-spring-boot-demo-custom-prefix-suffix`)
 
@@ -30,6 +30,16 @@ Properties in `application.yml` and `encrypted.properties` therefore use `ENC@[.
 StandardEncryptableEnvironment.builder()
         .detector(new DefaultPropertyDetector("ENC@[", "]"))
         .build();
+```
+
+## Encrypt a Value for This Demo
+
+```bash
+JASYPT_ENCRYPTOR_PASSWORD=password jasypt encrypt-value \
+  --password-env JASYPT_ENCRYPTOR_PASSWORD \
+  --encrypt-prefix "ENC@[" --encrypt-suffix "]" \
+  --value "chupacabras"
+# ENC@[...]
 ```
 
 ## Running Tests

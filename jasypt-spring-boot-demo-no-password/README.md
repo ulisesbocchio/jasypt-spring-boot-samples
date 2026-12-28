@@ -1,4 +1,4 @@
-[← Sample Catalog](../README.md#sample-catalog) · [Library Guide: Passing the Master Password](https://github.com/ulisesbocchio/jasypt-spring-boot/blob/master/docs/getting-started.md#passing-the-master-password-safely)
+[← Sample Catalog](../README.md#sample-catalog) · [Library Guide: Passing the Master Password](https://github.com/ulisesbocchio/jasypt-spring-boot/blob/master/docs/how-to/encrypt-with-pbe-password.md#1-prepare-your-master-password)
 
 # No-Password Demo (`jasypt-spring-boot-demo-no-password`)
 

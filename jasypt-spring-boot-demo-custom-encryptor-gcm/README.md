@@ -1,4 +1,4 @@
-[← Sample Catalog](../README.md#sample-catalog) · [Library Guide: Authenticated AES-256-GCM](https://github.com/ulisesbocchio/jasypt-spring-boot/blob/master/docs/encryption-modes.md#1-authenticated-aes-256-gcm)
+[← Sample Catalog](../README.md#sample-catalog) · [Library Guide: Authenticated AES-256-GCM](https://github.com/ulisesbocchio/jasypt-spring-boot/blob/master/docs/how-to/encrypt-with-aes-gcm-key.md)
 
 # AES-256-GCM Encryptor Demo (`jasypt-spring-boot-demo-custom-encryptor-gcm`)
 
@@ -35,6 +35,20 @@ mvn jasypt:upgrade -Djasypt.plugin.path="file:src/main/resources/application.pro
 ```
 
 Add `-Djasypt.encryptor.gcm-secret-key-salt=...` if the values were encrypted with a salt.
+
+## Encrypt a Value for This Demo
+
+```bash
+# Key-file profile (location)
+jasypt encrypt-value \
+  --gcm-secret-key-location file:jasypt-spring-boot-demo-custom-encryptor-gcm/src/main/resources/secret_key.b64 \
+  --value "chupacabras"
+
+# Password profile (nosalt — random salt embedded in ciphertext)
+JASYPT_GCM_PASSWORD=sumbudrule jasypt encrypt-value \
+  --gcm-secret-key-password-env JASYPT_GCM_PASSWORD \
+  --value "chupacabras"
+```
 
 ## Running Tests
 

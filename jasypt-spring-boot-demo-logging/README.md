@@ -1,4 +1,4 @@
-[← Sample Catalog](../README.md#sample-catalog) · [Library Guide: Logging System Reset](https://github.com/ulisesbocchio/jasypt-spring-boot/blob/master/docs/customization.md#logging-system-reset)
+[← Sample Catalog](../README.md#sample-catalog) · [Library Guide: Logging System Reset](https://github.com/ulisesbocchio/jasypt-spring-boot/blob/master/docs/how-to/logging-and-native-image.md#1-logging-system-reset-reset-logging-system)
 
 # Logging System Reset & Liquibase Demo (`jasypt-spring-boot-demo-logging`)
 

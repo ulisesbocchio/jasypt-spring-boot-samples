@@ -1,4 +1,4 @@
-[← Sample Catalog](../README.md#sample-catalog) · [Library Guide: Spring Cloud & Runtime Refresh](https://github.com/ulisesbocchio/jasypt-spring-boot/blob/master/docs/customization.md#cache-invalidation--runtime-refresh-spring-cloud--kubernetes)
+[← Sample Catalog](../README.md#sample-catalog) · [Library Guide: Spring Cloud & Runtime Refresh](https://github.com/ulisesbocchio/jasypt-spring-boot/blob/master/docs/how-to/spring-cloud-and-kubernetes-refresh.md)
 
 # Spring Cloud Config Client Demo (`jasypt-spring-boot-demo-cloud-config`)
 
