@@ -25,6 +25,7 @@ mvn -B -ntp -pl jasypt-spring-boot-demo -am test
 ## Running the Application
 
 ```bash
+FOO_BAR='ENC(nrmZtkF7T0kjG/VodDvBw93Ct8EgjCA+)' \
 mvn -f jasypt-spring-boot-demo/pom.xml spring-boot:run
 ```
 

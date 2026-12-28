@@ -36,6 +36,8 @@ mvn jasypt:decrypt-value \
 
 ## Running Tests
 
+Run the commands below from the repository root:
+
 ```bash
 mvn -B -ntp -pl jasypt-spring-boot-demo-cloud-config-embedded -am test
 ```
@@ -43,6 +45,7 @@ mvn -B -ntp -pl jasypt-spring-boot-demo-cloud-config-embedded -am test
 ## Running the Application
 
 ```bash
+FOO_BAR='ENC(CP3WlGExtEbfdRxdjlJmcZn126RHoKXDCLBaUdHV4vWAU/kd/sqyP/fai7Auh1s3qR76KMxDNjlV/IioWuAO6CaMANcxIYhyPGsUCzixd6MsAUJLg+TjGGPV3y/l935cSw3So9B6kfN6hyuMyCV9WQR0UkvBjT+dC9Ur+PjcYAdDD5jzqBq32kuKed8V49jy0bGt5ER53hiKmMFHJbdi6JfkO0u6YoNlAp0fxDbiPR9VyoOuCrxjvl4/u8X4i/qZV01CRMKTPIlh54qB/C6c1Zh2s8Gscj6dLYrjyAoAz3C0QmKOMbCd2XLFgGIHKOpkiR3G2hDL9o4fRVcoO/2xDA==)' \
 mvn -f jasypt-spring-boot-demo-cloud-config-embedded/pom.xml spring-boot:run
 ```
 

@@ -33,21 +33,26 @@ mvn -B -ntp -pl jasypt-spring-boot-demo-cloud-refresh -am test
 
 ## Try It Locally
 
+Run these commands from the `jasypt-spring-boot-demo-cloud-refresh/` module directory so `overrides.yml` is written in the same working directory where `spring-boot:run` launches the app:
+
 ```bash
+cd jasypt-spring-boot-demo-cloud-refresh
 export DEFAULT_ENCRYPTOR_PASSWORD=password
 export PREPUB_ENCRYPTOR_PASSWORD=prepub-password
-mvn -f jasypt-spring-boot-demo-cloud-refresh/pom.xml spring-boot:run -Dspring-boot.run.profiles=prepub
+mvn spring-boot:run -Dspring-boot.run.profiles=prepub
 ```
+
+In a second terminal inside `jasypt-spring-boot-demo-cloud-refresh/`:
 
 ```bash
 curl localhost:8080/demo
 # {"apiKey":"prepub-api-key","greeting":"not configured","refreshScopedGreeting":"not configured"}
 ```
 
-Encrypt a new greeting with the active profile's password, write it to `overrides.yml` in the working directory where the app was started, and refresh:
+Encrypt a new greeting with the active profile's password, write it to `jasypt-spring-boot-demo-cloud-refresh/overrides.yml`, and trigger a refresh:
 
 ```bash
-mvn -f jasypt-spring-boot-demo-cloud-refresh/pom.xml jasypt:encrypt-value \
+mvn jasypt:encrypt-value \
   -Djasypt.encryptor.password=prepub-password \
   -Djasypt.plugin.value="hello"
 echo 'demo.greeting: ENC(...the output of the command above...)' > overrides.yml

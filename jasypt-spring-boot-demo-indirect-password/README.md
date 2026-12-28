@@ -12,7 +12,7 @@ Demonstrates supplying `jasypt.encryptor.password` indirectly through another pl
 
 - **Indirect encryptor password (`application2.properties`):**
   ```properties
-  jasypt.encryptor.property.filter.exclude-names=jasypt\.encryptor\.*
+  jasypt.encryptor.property.filter.exclude-names=jasypt\\.encryptor\\..*
   jasypt.encryptor.password=${custom.encryptor.password}
   ```
 - **Nested & fallback placeholders (`encrypted.properties`, `application.yml`):** Resolves encrypted defaults inside placeholders like `${SOME_ENV_VARIABLE:ENC(...)}` and URLs combining plaintext and encrypted properties (`https://${user2}:${defaultPassword2}@...`).
