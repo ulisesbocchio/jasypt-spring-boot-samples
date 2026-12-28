@@ -1,4 +1,4 @@
-[← Sample Catalog](../README.md#sample-catalog) · [Library Guide: Asymmetric RSA Encryption](https://github.com/ulisesbocchio/jasypt-spring-boot/blob/master/docs/encryption-modes.md#2-asymmetric-rsa--hybrid-encryption)
+[← Sample Catalog](../README.md#sample-catalog) · [Library Guide: Asymmetric RSA Encryption](https://github.com/ulisesbocchio/jasypt-spring-boot/blob/master/docs/how-to/encrypt-with-asymmetric-rsa.md)
 
 # Asymmetric PEM Demo (`jasypt-spring-boot-demo-simple-asymmetric`)
 
@@ -13,9 +13,16 @@ Demonstrates RSA asymmetric encryption/decryption using PEM-encoded keys with `j
 - Configures `jasypt.encryptor.privateKeyFormat: PEM` in `application.yml` and supplies the private key via `private-key-location` or `private-key-string` (inline PEM).
 - Tests verify relaxed property binding across camelCase, kebab-case, snake_case, and environment variables (`SimpleAsymmetricDemoApplicationCamelTest`, `KebabTest`, `SnakeTest`, `EnvTest`, and `SimpleEnvironmentVariableTest`).
 
-## Encrypting a Value with the Maven Plugin
+## Encrypt a Value for This Demo
 
 ```bash
+# Using the jasypt CLI
+jasypt encrypt-value \
+  --public-key-location file:jasypt-spring-boot-demo-simple-asymmetric/src/main/resources/publickey.pem \
+  --public-key-format PEM \
+  --value "theValueYouWantToEncrypt"
+
+# Or using the Maven plugin
 mvn -f jasypt-spring-boot-demo-simple-asymmetric/pom.xml jasypt:encrypt-value \
   -Dspring.config.location="file:jasypt-spring-boot-demo-simple-asymmetric/src/main/resources/application.yml" \
   -Djasypt.encryptor.public-key-format="PEM" \

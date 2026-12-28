@@ -1,4 +1,4 @@
-[← Sample Catalog](../README.md#sample-catalog) · [Library Guide: Asymmetric RSA Encryption](https://github.com/ulisesbocchio/jasypt-spring-boot/blob/master/docs/encryption-modes.md#2-asymmetric-rsa--hybrid-encryption)
+[← Sample Catalog](../README.md#sample-catalog) · [Library Guide: Asymmetric RSA Encryption](https://github.com/ulisesbocchio/jasypt-spring-boot/blob/master/docs/how-to/encrypt-with-asymmetric-rsa.md)
 
 # Embedded Spring Cloud Config Server Demo (`jasypt-spring-boot-demo-cloud-config-embedded`)
 

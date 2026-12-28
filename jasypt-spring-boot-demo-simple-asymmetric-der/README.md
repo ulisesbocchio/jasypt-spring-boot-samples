@@ -1,4 +1,4 @@
-[← Sample Catalog](../README.md#sample-catalog) · [Library Guide: DER & PEM Keys](https://github.com/ulisesbocchio/jasypt-spring-boot/blob/master/docs/encryption-modes.md#der--pem-key-configuration)
+[← Sample Catalog](../README.md#sample-catalog) · [Library Guide: DER & PEM Keys](https://github.com/ulisesbocchio/jasypt-spring-boot/blob/master/docs/how-to/encrypt-with-asymmetric-rsa.md)
 
 # Asymmetric DER Demo (`jasypt-spring-boot-demo-simple-asymmetric-der`)
 
@@ -12,6 +12,15 @@ Demonstrates RSA asymmetric encryption/decryption using binary DER-encoded keys 
 
 - Decrypts `secret.property` (`encrypted.properties`) and `secret2.property` (`application.yml`) using the PKCS#8 DER private key (`classpath:private_key.der`) supplied via `jasypt.encryptor.private-key-location`.
 - Injects decrypted values into both `Environment` and `MyService` (`@Value`).
+
+## Encrypt a Value for This Demo
+
+```bash
+jasypt encrypt-value \
+  --public-key-location file:jasypt-spring-boot-demo-simple-asymmetric-der/src/main/resources/public_key.der \
+  --public-key-format DER \
+  --value "chupacabras"
+```
 
 ## Running Tests
 

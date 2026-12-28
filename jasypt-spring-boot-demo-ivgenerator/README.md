@@ -1,4 +1,4 @@
-[← Sample Catalog](../README.md#sample-catalog) · [Library Guide: PBE Encryption](https://github.com/ulisesbocchio/jasypt-spring-boot/blob/master/docs/encryption-modes.md#3-password-based-encryption-pbe)
+[← Sample Catalog](../README.md#sample-catalog) · [Library Guide: PBE Encryption](https://github.com/ulisesbocchio/jasypt-spring-boot/blob/master/docs/how-to/encrypt-with-pbe-password.md)
 
 # PBE with IV Generator Demo (`jasypt-spring-boot-demo-ivgenerator`)
 

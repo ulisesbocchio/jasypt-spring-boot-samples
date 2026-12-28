@@ -1,4 +1,4 @@
-[← Sample Catalog](../README.md#sample-catalog) · [Library Guide: Custom Resolver](https://github.com/ulisesbocchio/jasypt-spring-boot/blob/master/docs/customization.md#custom-encryptablepropertyresolver)
+[← Sample Catalog](../README.md#sample-catalog) · [Library Guide: Custom Resolver](https://github.com/ulisesbocchio/jasypt-spring-boot/blob/master/docs/how-to/custom-delimiters-and-resolvers.md#4-custom-encryptablepropertyresolver-bean)
 
 # Custom `EncryptablePropertyResolver` Bean Demo (`jasypt-spring-boot-demo-custom-resolver-bean`)
 

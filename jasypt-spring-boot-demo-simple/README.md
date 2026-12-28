@@ -1,4 +1,4 @@
-[← Sample Catalog](../README.md#sample-catalog) · [Library Guide: Integration Modes](https://github.com/ulisesbocchio/jasypt-spring-boot/blob/master/docs/getting-started.md#2-enableencryptableproperties-without-starter-auto-configuration)
+[← Sample Catalog](../README.md#sample-catalog) · [Library Guide: Integration Modes](https://github.com/ulisesbocchio/jasypt-spring-boot/blob/master/docs/how-to/integration-modes.md#2-enableencryptableproperties-without-starter)
 
 # Simple Annotation & Custom Environment Demo (`jasypt-spring-boot-demo-simple`)
 

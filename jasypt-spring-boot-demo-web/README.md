@@ -1,4 +1,4 @@
-[← Sample Catalog](../README.md#sample-catalog) · [Library Guide: Proxy vs Wrapper Mode](https://github.com/ulisesbocchio/jasypt-spring-boot/blob/master/docs/customization.md#proxy-vs-wrapper-mode)
+[← Sample Catalog](../README.md#sample-catalog) · [Library Guide: Proxy vs Wrapper Mode](https://github.com/ulisesbocchio/jasypt-spring-boot/blob/master/docs/how-to/filtering-and-proxy-mode.md#3-preserve-concrete-propertysource-classes-proxy-property-sources)
 
 # Embedded Tomcat Web Demo (`jasypt-spring-boot-demo-web`)
 

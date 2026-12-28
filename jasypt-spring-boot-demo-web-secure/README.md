@@ -1,4 +1,4 @@
-[← Sample Catalog](../README.md#sample-catalog) · [Library Guide: Getting Started](https://github.com/ulisesbocchio/jasypt-spring-boot/blob/master/docs/getting-started.md)
+[← Sample Catalog](../README.md#sample-catalog) · [Library Guide: Getting Started](https://github.com/ulisesbocchio/jasypt-spring-boot/blob/master/docs/how-to/integration-modes.md)
 
 # Spring Security Web Demo (`jasypt-spring-boot-demo-web-secure`)
 

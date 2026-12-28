@@ -1,4 +1,4 @@
-[← Sample Catalog](../README.md#sample-catalog) · [Library Guide: Custom Detector](https://github.com/ulisesbocchio/jasypt-spring-boot/blob/master/docs/customization.md#custom-encryptablepropertydetector-bean)
+[← Sample Catalog](../README.md#sample-catalog) · [Library Guide: Custom Detector](https://github.com/ulisesbocchio/jasypt-spring-boot/blob/master/docs/how-to/custom-delimiters-and-resolvers.md#3-custom-encryptablepropertydetector-bean)
 
 # Custom `EncryptablePropertyDetector` Demo (`jasypt-spring-boot-demo-custom-detector`)
 

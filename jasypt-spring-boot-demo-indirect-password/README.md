@@ -1,4 +1,4 @@
-[← Sample Catalog](../README.md#sample-catalog) · [Library Guide: Filtering Properties](https://github.com/ulisesbocchio/jasypt-spring-boot/blob/master/docs/customization.md#filtering-properties--property-sources)
+[← Sample Catalog](../README.md#sample-catalog) · [Library Guide: Filtering Properties](https://github.com/ulisesbocchio/jasypt-spring-boot/blob/master/docs/how-to/filtering-and-proxy-mode.md#1-filter-by-property-name-or-source-name)
 
 # Indirect Password Demo (`jasypt-spring-boot-demo-indirect-password`)
 
