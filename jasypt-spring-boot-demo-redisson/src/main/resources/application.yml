@@ -1,0 +1,15 @@
+jasypt:
+  encryptor:
+    password: ${JASYPT_ENCRYPTOR_PASSWORD:}
+    property:
+      decrypt-embedded: true
+
+spring:
+  redis:
+    redisson:
+      config: |
+        lazyInitialization: true
+        username: ENC(F3dc6Eeo/iBLmZJAZ8abymKeMqWJ6yY9LPGzvBY3s6QzyqSRwy+CxQLIUhCbMxpU)
+        password: ENC(RzbmEdZ2zZcWhYi6tmDguAlNj0/3ULXkLJbfa6TP0wbzoDsnyZ3uj9CQQUAw53G1)
+        singleServerConfig:
+          address: "redis://127.0.0.1:6379"
