@@ -33,7 +33,7 @@ mvn -B -ntp -pl jasypt-spring-boot-demo-cloud-refresh -am test
 
 ## Try It Locally
 
-Run these commands from the `jasypt-spring-boot-demo-cloud-refresh/` module directory so `overrides.yml` is written in the same working directory where `spring-boot:run` launches the app:
+Starting from the repository root, enter the `jasypt-spring-boot-demo-cloud-refresh/` module directory so `overrides.yml` is written in the same working directory where `spring-boot:run` launches the app:
 
 ```bash
 cd jasypt-spring-boot-demo-cloud-refresh
