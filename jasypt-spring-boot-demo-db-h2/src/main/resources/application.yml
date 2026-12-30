@@ -3,7 +3,7 @@ jasypt:
     password: ${JASYPT_ENCRYPTOR_PASSWORD:}
 
 user2: uli
-defaultPassword2: ENC(SlNCAgAJJ8Ch221+2dkDxITQu++tk/Ir9ROfg1qf+DqQZF+HrPOEfYKMIFcsb6wqAj9FB9/Xp0/b/VWS2PiH))
+defaultPassword2: ENC(SlNCAgAJJ8Ch221+2dkDxITQu++tk/Ir9ROfg1qf+DqQZF+HrPOEfYKMIFcsb6wqAj9FB9/Xp0/b/VWS2PiH)
 # works with @EnableEncryptableProperties and StandardEncryptableEnvironment
 endpoint2: https://${user2}:${defaultPassword2}@localhost:30000
 spring:
