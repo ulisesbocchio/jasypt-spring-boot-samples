@@ -5,7 +5,7 @@
 **Executable sample applications & application-level integration test suite for [`jasypt-spring-boot`](https://github.com/ulisesbocchio/jasypt-spring-boot).**
 
 [![Java CI](https://github.com/ulisesbocchio/jasypt-spring-boot-samples/actions/workflows/test.yml/badge.svg)](https://github.com/ulisesbocchio/jasypt-spring-boot-samples/actions/workflows/test.yml)
-[![Library Version](https://img.shields.io/badge/jasypt--spring--boot-6.2.1-blue?style=flat-square)](https://github.com/ulisesbocchio/jasypt-spring-boot/releases)
+[![Library Version](https://img.shields.io/badge/jasypt--spring--boot-7.0.0-blue?style=flat-square)](https://github.com/ulisesbocchio/jasypt-spring-boot/releases)
 [![Spring Boot](https://img.shields.io/badge/Spring%20Boot-4.2-6DB33F?style=flat-square&logo=springboot&logoColor=white)](https://spring.io/projects/spring-boot)
 [![Java](https://img.shields.io/badge/Java-17%20%7C%2021%20%7C%2025-ED8B00?style=flat-square)](https://adoptium.net/)
 [![Samples](https://img.shields.io/badge/Modules-28-informational?style=flat-square)](#sample-catalog)
@@ -40,20 +40,18 @@ This repository contains **28 runnable Spring Boot sample applications** that de
 
 ### Run the full 28-module integration suite
 
-> **Note (`release/7.0.0`):** These samples target `jasypt-spring-boot` `7.0.0` (zero `org.jasypt:jasypt` runtime dependency). Until `7.0.0` is published to Maven Central and pinned in [`pom.xml`](pom.xml), install the matching library branch (`release/7.0.0`) locally first and pass `-Djasypt.spring.boot.version=7.0.0-SNAPSHOT` (see [Testing Against a Local Library Checkout](#testing-against-a-local-library-checkout) below).
-
 ```bash
 git clone https://github.com/ulisesbocchio/jasypt-spring-boot-samples.git
 cd jasypt-spring-boot-samples
-mvn -B -ntp test -Djasypt.spring.boot.version=7.0.0-SNAPSHOT
+mvn -B -ntp test
 ```
 
-Once `7.0.0` is released and pinned in [`pom.xml`](pom.xml), plain `mvn -B -ntp test` runs against the published `7.0.0` release directly.
+By default, the parent [`pom.xml`](pom.xml) tests against the released `jasypt-spring-boot` version (`7.0.0`).
 
 ### Run a single sample's tests
 
 ```bash
-mvn -B -ntp -pl jasypt-spring-boot-demo-simple-starter -am test -Djasypt.spring.boot.version=7.0.0-SNAPSHOT
+mvn -B -ntp -pl jasypt-spring-boot-demo-simple-starter -am test
 ```
 
 ### Run an individual sample application
@@ -61,7 +59,7 @@ mvn -B -ntp -pl jasypt-spring-boot-demo-simple-starter -am test -Djasypt.spring.
 Inspect the sample's `README.md` first for required environment variables or profiles, then launch it with `spring-boot:run`:
 
 ```bash
-JASYPT_ENCRYPTOR_PASSWORD=password mvn -f jasypt-spring-boot-demo-simple-starter/pom.xml spring-boot:run -Djasypt.spring.boot.version=7.0.0-SNAPSHOT
+JASYPT_ENCRYPTOR_PASSWORD=password mvn -f jasypt-spring-boot-demo-simple-starter/pom.xml spring-boot:run
 ```
 
 > **Note:** Sample applications use bundled synthetic demo secrets and some runners/endpoints intentionally log or return decrypted demo values for verification. Never put real credentials into sample fixtures or deploy demo endpoints as-is.
