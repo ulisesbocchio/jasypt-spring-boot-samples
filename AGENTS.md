@@ -21,7 +21,7 @@ This repository is the application-level integration-test suite for `jasypt-spri
 
 ## Toolchain and dependency pairing
 - Multi-module Maven build with Java release 17. CI covers Java 17, 21, and 25 on Zulu and Temurin.
-- The parent targets Spring Boot `4.2.1` and Spring Cloud `2026.0.1` and pins the last released Jasypt Spring Boot (`6.2.1` until `7.0.0` is published). Read the POM for current values; CI overrides `-Djasypt.spring.boot.version` automatically when paired with a matching library branch (`release/7.0.0`).
+- The parent targets Spring Boot `4.2.1` and Spring Cloud `2026.0.1` and pins released Jasypt Spring Boot `7.0.0`. Read the POM for current values; CI overrides `-Djasypt.spring.boot.version` automatically when paired with a matching library branch.
 - All 28 sample modules use the native `com.ulisesbocchio.jasyptspringboot.crypto.*` SPI with zero `org.jasypt:jasypt` dependency and exercise `7.0.0` defaults (`AES-256-GCM` password mode and hardened RSA OAEP-SHA256 + strict authenticated hybrid v2), alongside opt-in PBE samples (`demo-ivgenerator`, `demo-simple-ivgenerator`).
 - A sibling library checkout does not automatically replace the released dependency. Install the library and pass `-Djasypt.spring.boot.version=<installed-version>`.
 - Keep dependency versions managed in the parent. Do not pin a local snapshot in committed POMs merely to validate a paired change.
