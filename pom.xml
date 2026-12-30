@@ -13,8 +13,8 @@
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <java.version>17</java.version>
-        <spring.boot.version>4.2.0</spring.boot.version>
-        <spring.cloud.version>2026.0.0</spring.cloud.version>
+        <spring.boot.version>4.2.1</spring.boot.version>
+        <spring.cloud.version>2026.0.1</spring.cloud.version>
         <maven.compiler.version>3.16.0</maven.compiler.version>
         <start-class>Application</start-class>
         <jasypt.spring.boot.version>6.2.1</jasypt.spring.boot.version>
@@ -60,8 +60,8 @@
 
     <licenses>
         <license>
-            <name>Apache License 2.0</name>
-            <url>http://www.apache.org/licenses/LICENSE-2.0</url>
+            <name>MIT License</name>
+            <url>https://opensource.org/licenses/MIT</url>
             <distribution>repo</distribution>
         </license>
     </licenses>
@@ -80,17 +80,6 @@
             <id>ulisesbocchio</id>
         </developer>
     </developers>
-
-    <distributionManagement>
-        <snapshotRepository>
-            <id>ossrh</id>
-            <url>https://oss.sonatype.org/content/repositories/snapshots</url>
-        </snapshotRepository>
-        <repository>
-            <id>ossrh</id>
-            <url>https://oss.sonatype.org/service/local/staging/deploy/maven2/</url>
-        </repository>
-    </distributionManagement>
 
     <build>
         <pluginManagement>
@@ -138,7 +127,7 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-surefire-plugin</artifactId>
-                <version>3.6.1</version>
+                <version>3.7.0</version>
                 <configuration>
                     <argLine>--add-opens java.base/java.lang=ALL-UNNAMED --add-opens java.base/java.util=ALL-UNNAMED</argLine>
                 </configuration>
@@ -168,12 +157,22 @@
             </dependency>
             <dependency>
                 <groupId>com.github.ulisesbocchio</groupId>
+                <artifactId>jasypt-spring-boot-crypto</artifactId>
+                <version>${jasypt.spring.boot.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.github.ulisesbocchio</groupId>
                 <artifactId>jasypt-spring-boot</artifactId>
                 <version>${jasypt.spring.boot.version}</version>
             </dependency>
             <dependency>
                 <groupId>com.github.ulisesbocchio</groupId>
                 <artifactId>jasypt-spring-boot-starter</artifactId>
+                <version>${jasypt.spring.boot.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.github.ulisesbocchio</groupId>
+                <artifactId>jasypt-spring-boot-jasypt-compat</artifactId>
                 <version>${jasypt.spring.boot.version}</version>
             </dependency>
             <dependency>

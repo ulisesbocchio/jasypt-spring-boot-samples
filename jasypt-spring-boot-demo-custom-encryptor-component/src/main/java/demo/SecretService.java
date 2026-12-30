@@ -1,6 +1,6 @@
 package demo;
 
-import org.jasypt.encryption.StringEncryptor;
+import com.ulisesbocchio.jasyptspringboot.crypto.StringEncryptor;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 

@@ -3,7 +3,7 @@ jasypt:
     password: ${JASYPT_ENCRYPTOR_PASSWORD:}
 
 user2: uli
-defaultPassword2: ENC(n7LL5LjCydSDopJTQ/84rF61R/dyF+hVIiq5GDzSHf3X351xBTPbv6njyz3VpD6p))
+defaultPassword2: ENC(SlNCAgAJJ8Ch221+2dkDxITQu++tk/Ir9ROfg1qf+DqQZF+HrPOEfYKMIFcsb6wqAj9FB9/Xp0/b/VWS2PiH)
 # works with @EnableEncryptableProperties and StandardEncryptableEnvironment
 endpoint2: https://${user2}:${defaultPassword2}@localhost:30000
 spring:
@@ -19,4 +19,4 @@ spring:
     url: jdbc:h2:${resources-path}/demo-db;DB_CLOSE_ON_EXIT=TRUE;AUTO_RECONNECT=TRUE
     driver-class-name: org.h2.Driver
     username: ULI
-    password: ENC(F7F6JmC4z0JxFAZv4CaoEMl9Q0RuD96W0lzQd/X/BrLHYJYRJi/F35ZAcgTE2zjd)
+    password: ENC(SlNCAgAJJ8CK5FKY0cjBhcj9GGnlLd9fI2hzaTelY+zvLINfjcWPpKdJIwOdjS3v+6eFlKfgFItwdUWc21y3)

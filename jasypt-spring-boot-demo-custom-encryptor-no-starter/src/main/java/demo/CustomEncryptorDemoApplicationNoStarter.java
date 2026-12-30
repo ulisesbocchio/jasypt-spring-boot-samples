@@ -2,10 +2,11 @@ package demo;
 
 
 import com.ulisesbocchio.jasyptspringboot.annotation.EnableEncryptableProperties;
-import com.ulisesbocchio.jasyptspringboot.configuration.EnableEncryptablePropertiesConfiguration;
-import org.jasypt.encryption.StringEncryptor;
-import org.jasypt.encryption.pbe.PooledPBEStringEncryptor;
-import org.jasypt.encryption.pbe.config.SimpleStringPBEConfig;
+import com.ulisesbocchio.jasyptspringboot.crypto.JasyptCompatiblePBEConfig;
+import com.ulisesbocchio.jasyptspringboot.crypto.JasyptCompatiblePBEStringEncryptor;
+import com.ulisesbocchio.jasyptspringboot.crypto.NoIvGenerator;
+import com.ulisesbocchio.jasyptspringboot.crypto.RandomSaltGenerator;
+import com.ulisesbocchio.jasyptspringboot.crypto.StringEncryptor;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -48,18 +49,15 @@ public class CustomEncryptorDemoApplicationNoStarter implements CommandLineRunne
 
     @Bean(name="encryptorBean")
     public StringEncryptor stringEncryptor() {
-        PooledPBEStringEncryptor encryptor = new PooledPBEStringEncryptor();
-        SimpleStringPBEConfig config = new SimpleStringPBEConfig();
+        JasyptCompatiblePBEConfig config = new JasyptCompatiblePBEConfig();
         config.setPassword("password");
         config.setAlgorithm("PBEWithMD5AndDES");
-        config.setKeyObtentionIterations("1000");
-        config.setPoolSize("1");
+        config.setKeyObtentionIterations(1000);
         config.setProviderName("SunJCE");
-        config.setSaltGeneratorClassName("org.jasypt.salt.RandomSaltGenerator");
-        config.setIvGeneratorClassName("org.jasypt.iv.NoIvGenerator");
+        config.setSaltGenerator(new RandomSaltGenerator());
+        config.setIvGenerator(new NoIvGenerator());
         config.setStringOutputType("base64");
-        encryptor.setConfig(config);
-        return encryptor;
+        return new JasyptCompatiblePBEStringEncryptor(config);
     }
 
     @Override

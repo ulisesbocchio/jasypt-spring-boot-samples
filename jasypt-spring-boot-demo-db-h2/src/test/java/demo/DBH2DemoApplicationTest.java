@@ -30,6 +30,7 @@ public class DBH2DemoApplicationTest {
     @Test
     public void testDbPassword() {
         org.junit.jupiter.api.Assertions.assertEquals("chupacabras", environment.getProperty("spring.datasource.password"));
+        org.junit.jupiter.api.Assertions.assertEquals("https://uli:chupacabras@localhost:30000", environment.getProperty("endpoint2"));
     }
 
     @Test

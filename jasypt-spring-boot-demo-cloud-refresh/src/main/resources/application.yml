@@ -11,7 +11,7 @@ jasypt:
 
 demo:
   # "default-api-key", encrypted with the default password
-  api-key: ENC(FiumkO/tjUvQZAfnYoErzLZj/Pqp6+eYEP1+wr+asZmJZK6lbc3m/nxXGhTq6XhQ)
+  api-key: ENC(SlNCAgAJJ8Da2b8zuIFxejRUgQJ6XtQEdeOc60u9pdHEaeMJSeGckUuwPtLY6+hDfQVzcliN4OV9eiHYQyKI5BA3Tg==)
   greeting: not configured
 
 management:

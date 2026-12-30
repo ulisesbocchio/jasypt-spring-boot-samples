@@ -9,7 +9,7 @@ spring:
     redisson:
       config: |
         lazyInitialization: true
-        username: ENC(F3dc6Eeo/iBLmZJAZ8abymKeMqWJ6yY9LPGzvBY3s6QzyqSRwy+CxQLIUhCbMxpU)
-        password: ENC(RzbmEdZ2zZcWhYi6tmDguAlNj0/3ULXkLJbfa6TP0wbzoDsnyZ3uj9CQQUAw53G1)
+        username: ENC(SlNCAgAJJ8A+RxuUFXIkiWHKfQOk3FVTWAjHTbrZkrRLBKGSTwX7kJbRMVpCJoKlW2VGf4ssLGJf2/UGpkpqa++d7w==)
+        password: ENC(SlNCAgAJJ8Dbxs8DzuHeuS8Q4Db2c0/xrVIkuEbushPNKVHn7lT0hpbAu7WIIN4X8k0+NQ7bSR5LrCu49QUW8RwfJA==)
         singleServerConfig:
           address: "redis://127.0.0.1:6379"

@@ -2,7 +2,7 @@ package demo;
 
 import com.ulisesbocchio.jasyptspringboot.encryptor.SimpleAsymmetricConfig;
 import com.ulisesbocchio.jasyptspringboot.encryptor.SimpleAsymmetricStringEncryptor;
-import org.jasypt.encryption.StringEncryptor;
+import com.ulisesbocchio.jasyptspringboot.crypto.StringEncryptor;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 import org.junitpioneer.jupiter.SetEnvironmentVariable;
@@ -17,7 +17,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 @SpringBootTest(classes = SimpleEmbeddedConfigServerAsymmetricDemoApplication.class)
 @SetSystemProperty(key = "jasypt.encryptor.private-key-location", value = "classpath:privatekey.pem")
 @SetSystemProperty(key = "jasypt.encryptor.public-key-location", value = "classpath:publickey.pem")
-@SetEnvironmentVariable(key = "FOO_BAR", value = "ENC(CP3WlGExtEbfdRxdjlJmcZn126RHoKXDCLBaUdHV4vWAU/kd/sqyP/fai7Auh1s3qR76KMxDNjlV/IioWuAO6CaMANcxIYhyPGsUCzixd6MsAUJLg+TjGGPV3y/l935cSw3So9B6kfN6hyuMyCV9WQR0UkvBjT+dC9Ur+PjcYAdDD5jzqBq32kuKed8V49jy0bGt5ER53hiKmMFHJbdi6JfkO0u6YoNlAp0fxDbiPR9VyoOuCrxjvl4/u8X4i/qZV01CRMKTPIlh54qB/C6c1Zh2s8Gscj6dLYrjyAoAz3C0QmKOMbCd2XLFgGIHKOpkiR3G2hDL9o4fRVcoO/2xDA==)")
+@SetEnvironmentVariable(key = "FOO_BAR", value = "ENC(SkFTWVBULUhZQlJJRC1HQ00yAAAAAQAAAAAMNTVutzDXaciCSDojkKmVnPoLd33z9Z7WnWhSJ8O9v+CHiPkviEzwMEtTDnkk61KZLI76c9fT52W6B78mB9eRdiLegKBsm4IgrhEG0Ei3vNyrd/lIJLTDzqsuRlHNdWcDalhNBn2PcNo2pZ5k5vxHAi6SC3yRLnUiHmvC6dDv70IAGVZW4TsJBSr+iVt3DVMXte0747qN9OR9t4/WigL2L+SdJGnPWNhF27yNN/5EiANFEF32Uj12zQ/WH+5BcynH1WE41zBQRvMlaTfs3RDmQelMJm5KrFVVrm6iA8OQJwQtN8WvfrGXW9EfAQHV2vYnKvXfEXFiSc0KsIuH+2ahUCKdi34Gc4XtRX1kvZ0uB6KADP687kg1lBw2NzO+pcCPvyj101UCaA==)")
 public class SimpleEmbeddedConfigServerAsymmetricDemoApplicationTest {
 
 	@Autowired

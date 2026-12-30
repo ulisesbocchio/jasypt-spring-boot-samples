@@ -1,10 +1,10 @@
 package demo;
 
 
+import com.ulisesbocchio.jasyptspringboot.crypto.RandomSaltGenerator;
+import com.ulisesbocchio.jasyptspringboot.crypto.StringEncryptor;
 import com.ulisesbocchio.jasyptspringboot.encryptor.SimplePBEByteEncryptor;
 import com.ulisesbocchio.jasyptspringboot.encryptor.SimplePBEStringEncryptor;
-import org.jasypt.encryption.StringEncryptor;
-import org.jasypt.salt.RandomSaltGenerator;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;

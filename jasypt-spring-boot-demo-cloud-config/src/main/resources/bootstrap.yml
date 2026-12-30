@@ -13,4 +13,4 @@ spring:
   config:
     activate:
       on-profile: compose
-secret-domain: ENC(glitSxStQzXer+gx7J0jcr4YNzmq2/q77vHGKzgmXRsDlK5Hkx1XME4/L6YLyEnc)
+secret-domain: ENC(SlNCAgAJJ8DN0T9weNzJHzjNJHmTD65zM40hnKtumJXGI5NZpQJtipFdKUpzBVwB24MhR2ShAwXb26fEd/ETKLo=)

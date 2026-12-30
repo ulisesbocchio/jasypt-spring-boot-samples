@@ -40,18 +40,20 @@ This repository contains **28 runnable Spring Boot sample applications** that de
 
 ### Run the full 28-module integration suite
 
+> **Note (`release/7.0.0`):** These samples target `jasypt-spring-boot` `7.0.0` (zero `org.jasypt:jasypt` runtime dependency). Until `7.0.0` is published to Maven Central and pinned in [`pom.xml`](pom.xml), install the matching library branch (`release/7.0.0`) locally first and pass `-Djasypt.spring.boot.version=7.0.0-SNAPSHOT` (see [Testing Against a Local Library Checkout](#testing-against-a-local-library-checkout) below).
+
 ```bash
 git clone https://github.com/ulisesbocchio/jasypt-spring-boot-samples.git
 cd jasypt-spring-boot-samples
-mvn -B -ntp test
+mvn -B -ntp test -Djasypt.spring.boot.version=7.0.0-SNAPSHOT
 ```
 
-By default, the parent [`pom.xml`](pom.xml) tests against the released `jasypt-spring-boot` version (`6.2.1`).
+Once `7.0.0` is released and pinned in [`pom.xml`](pom.xml), plain `mvn -B -ntp test` runs against the published `7.0.0` release directly.
 
 ### Run a single sample's tests
 
 ```bash
-mvn -B -ntp -pl jasypt-spring-boot-demo-simple-starter -am test
+mvn -B -ntp -pl jasypt-spring-boot-demo-simple-starter -am test -Djasypt.spring.boot.version=7.0.0-SNAPSHOT
 ```
 
 ### Run an individual sample application
@@ -59,7 +61,7 @@ mvn -B -ntp -pl jasypt-spring-boot-demo-simple-starter -am test
 Inspect the sample's `README.md` first for required environment variables or profiles, then launch it with `spring-boot:run`:
 
 ```bash
-JASYPT_ENCRYPTOR_PASSWORD=password mvn -f jasypt-spring-boot-demo-simple-starter/pom.xml spring-boot:run
+JASYPT_ENCRYPTOR_PASSWORD=password mvn -f jasypt-spring-boot-demo-simple-starter/pom.xml spring-boot:run -Djasypt.spring.boot.version=7.0.0-SNAPSHOT
 ```
 
 > **Note:** Sample applications use bundled synthetic demo secrets and some runners/endpoints intentionally log or return decrypted demo values for verification. Never put real credentials into sample fixtures or deploy demo endpoints as-is.
@@ -170,4 +172,4 @@ Conversely, `jasypt-spring-boot`'s own CI always checks out `jasypt-spring-boot-
 - [5-Minute Tutorial: Your First Encrypted App](https://github.com/ulisesbocchio/jasypt-spring-boot/blob/master/docs/tutorials/first-encrypted-app.md)
 - [Install the `jasypt` CLI (Homebrew, `install.sh` + SHA-256, Maven Central, JBang)](https://github.com/ulisesbocchio/jasypt-spring-boot/blob/master/docs/how-to/install-cli.md)
 - **Encryption Mode Guides:** [AES-256-GCM Key](https://github.com/ulisesbocchio/jasypt-spring-boot/blob/master/docs/how-to/encrypt-with-aes-gcm-key.md) · [AES-256-GCM Password](https://github.com/ulisesbocchio/jasypt-spring-boot/blob/master/docs/how-to/encrypt-with-aes-gcm-password.md) · [Asymmetric RSA & Hybrid](https://github.com/ulisesbocchio/jasypt-spring-boot/blob/master/docs/how-to/encrypt-with-asymmetric-rsa.md) · [PBE Password](https://github.com/ulisesbocchio/jasypt-spring-boot/blob/master/docs/how-to/encrypt-with-pbe-password.md)
-- [Full Diátaxis Documentation Index](https://github.com/ulisesbocchio/jasypt-spring-boot/blob/master/docs/README.md) · [Configuration Properties Reference](https://github.com/ulisesbocchio/jasypt-spring-boot/blob/master/docs/reference/configuration-properties.md) · [Preparing for `7.0.0`](https://github.com/ulisesbocchio/jasypt-spring-boot/blob/master/docs/migration/preparing-for-7.0.md)
+- [Full Diátaxis Documentation Index](https://github.com/ulisesbocchio/jasypt-spring-boot/blob/master/docs/README.md) · [Configuration Properties Reference](https://github.com/ulisesbocchio/jasypt-spring-boot/blob/master/docs/reference/configuration-properties.md) · [Upgrading to `7.0.0`](https://github.com/ulisesbocchio/jasypt-spring-boot/blob/master/docs/migration/upgrading-to-7.0.md)

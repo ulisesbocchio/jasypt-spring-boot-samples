@@ -16,7 +16,7 @@ Configures PBE with an explicit IV generator and cache-invalidation event class 
 jasypt:
   encryptor:
     algorithm: PBEWITHHMACSHA512ANDAES_256
-    ivGeneratorClassname: org.jasypt.iv.RandomIvGenerator
+    ivGeneratorClassname: com.ulisesbocchio.jasyptspringboot.crypto.RandomIvGenerator
     refreshed-event-classes:
       - org.springframework.boot.context.event.ApplicationStartedEvent
 ```

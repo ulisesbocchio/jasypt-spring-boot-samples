@@ -1,7 +1,7 @@
 package demo;
 
 import com.ulisesbocchio.jasyptspringboot.EncryptablePropertyResolver;
-import org.jasypt.encryption.StringEncryptor;
+import com.ulisesbocchio.jasyptspringboot.crypto.StringEncryptor;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 import org.junitpioneer.jupiter.SetSystemProperty;
@@ -14,7 +14,7 @@ import org.springframework.test.context.ContextConfiguration;
 import java.util.Objects;
 
 @SetSystemProperty(key = "jasypt.encryptor.password", value = "password")
-@SetSystemProperty(key = "ENCRYPTED_PASSWORD", value = "F/xAJJoYoOflMG5qaLJ+W/2gXvnHRYYQQQGKgLCM9dVWStT4KY0I5J8scSY0mpzg")
+@SetSystemProperty(key = "ENCRYPTED_PASSWORD", value = "SlNCAgAJJ8B1mkeFPPRO5O9+k/uNaFlo0g9xTKErlyltF9hZOTQwccuR1Byq7ruwTeMY0qaIurmVWiocyH5M")
 @SpringBootTest(classes = SimpleDemoApplication.class)
 @ContextConfiguration(loader = CustomEnvironmentContextLoader.class)
 public class SimpleDemoApplicationTest {

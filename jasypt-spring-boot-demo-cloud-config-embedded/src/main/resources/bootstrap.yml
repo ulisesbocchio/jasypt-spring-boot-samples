@@ -24,7 +24,7 @@ management:
 ---
 spring:
   application:
-    name: ENC(FQeoVQpFv67mG8fS15hXLyQupLSj6fZY+9kAv9PmpATIyU3TwFGeNq+hFKN4rt/GBQFOgXBSdA1T9Oy1zKgH1yeesB6TNl+0xfNfQW541RcI29QNilBKkaReoxR3/qewlxdcPT+79vOd1lDymU/SL3IfmsURH8lcvv1p25uzQ0rjbzRGpQpBXzLVKWsivhRP00aM4Sa1N1IGOkNZp/C1i3U7hOJ6TAjtYm9R3n2lyIlz7PBc4zJZ5jWOGKigmJ5n2mgTwjX59Bec6+VrEG25GvKt9bBe8z36RvtXGlrH0wIVng5VH8RG658vRWz10P+0Jhfs3KuBmT78nblM6rUjKQ==)
+    name: ENC(SkFTWVBULUhZQlJJRC1HQ00yAAAAAQAAAAAMmogpXKhJn/4fmHWFTdCytF3Wn29PA8IGx17re0P8Id0YeLODZgi0sheEUTkNMjWT4KjbjLss0GHunYfQh6iCBuow5vD5duDQfJxhB+hwzrNiwldLIOKttP3IwAiKPveUbrdrtQmJDwGNe9i1iej3B3ndV695tVY2zWSUl9qms3nnVnAFP1T7DpsXCcTAdUAxMlyfj/pgnfL/HsLkP8zRd96c5+3b01u5SzRarILuOm/BsnbEDHJsWMuU/VkXGKNaKhafgFQ/XF4aN685M58f1ZycGC63fsrXhWdbja/2LVhQDJz1If2l9b9ijEVdwWy5tL529N2IJgNo6jDlWtbiM6eWTijpmAuFaSPsUS2zFcOEZ55vu1IR9i9DzOWJ+hu8pITsWjJEzHHQ9sQ=)
   config:
     activate:
       on-profile: asymmetric
@@ -45,6 +45,6 @@ jasypt:
     key-obtention-iterations: 1000
     pool-size: 1
     provider-name: SunJCE
-    iv-generator-classname: org.jasypt.iv.NoIvGenerator
-    salt-generator-classname: org.jasypt.salt.RandomSaltGenerator
+    iv-generator-classname: com.ulisesbocchio.jasyptspringboot.crypto.NoIvGenerator
+    salt-generator-classname: com.ulisesbocchio.jasyptspringboot.crypto.RandomSaltGenerator
     string-output-type: base64
