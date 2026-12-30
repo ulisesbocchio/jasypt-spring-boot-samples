@@ -3,4 +3,4 @@ jasypt:
         password: ${JASYPT_ENCRYPTOR_PASSWORD:}
 
 secret2:
-    property: ENC(dHNQyuVDwC78lIneEurrgmXxbOqwiln8hBSD5QlFpQUzHS1vwvg+IB3qOeY6qNoY)
+    property: ENC(SlNCAgAJJ8CSSEFRa5at0HFxEeeYBM4SPDKE1LdW/pB3xwi/QOJ8RE0UvIUKH+aSgVyK+OrMkNjiMSNhoHCB)

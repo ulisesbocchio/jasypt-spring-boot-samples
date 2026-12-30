@@ -1,8 +1,10 @@
 package demo;
 
 import com.ulisesbocchio.jasyptspringboot.EncryptablePropertyResolver;
-import org.jasypt.encryption.pbe.PooledPBEStringEncryptor;
-import org.jasypt.encryption.pbe.config.SimpleStringPBEConfig;
+import com.ulisesbocchio.jasyptspringboot.crypto.JasyptCompatiblePBEConfig;
+import com.ulisesbocchio.jasyptspringboot.crypto.JasyptCompatiblePBEStringEncryptor;
+import com.ulisesbocchio.jasyptspringboot.crypto.NoIvGenerator;
+import com.ulisesbocchio.jasyptspringboot.crypto.RandomSaltGenerator;
 
 /**
  * @author Ulises Bocchio
@@ -10,21 +12,18 @@ import org.jasypt.encryption.pbe.config.SimpleStringPBEConfig;
 class MyEncryptablePropertyResolver implements EncryptablePropertyResolver {
 
 
-    private final PooledPBEStringEncryptor encryptor;
+    private final JasyptCompatiblePBEStringEncryptor encryptor;
 
     public MyEncryptablePropertyResolver(String password) {
-//        char[] password = "password".toCharArray();
-        this.encryptor = new PooledPBEStringEncryptor();
-        SimpleStringPBEConfig config = new SimpleStringPBEConfig();
+        JasyptCompatiblePBEConfig config = new JasyptCompatiblePBEConfig();
         config.setPasswordCharArray(password.toCharArray());
         config.setAlgorithm("PBEWithMD5AndDES");
-        config.setKeyObtentionIterations("1000");
-        config.setPoolSize(1);
+        config.setKeyObtentionIterations(1000);
         config.setProviderName("SunJCE");
-        config.setSaltGeneratorClassName("org.jasypt.salt.RandomSaltGenerator");
-        config.setIvGeneratorClassName("org.jasypt.iv.NoIvGenerator");
+        config.setSaltGenerator(new RandomSaltGenerator());
+        config.setIvGenerator(new NoIvGenerator());
         config.setStringOutputType("base64");
-        encryptor.setConfig(config);
+        this.encryptor = new JasyptCompatiblePBEStringEncryptor(config);
     }
 
     @Override

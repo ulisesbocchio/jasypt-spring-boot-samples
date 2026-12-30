@@ -18,7 +18,7 @@ jasypt:
     bean: encryptorBean
 ```
 
-`CustomEncryptorDemoApplication` registers `@Bean(name = "encryptorBean")` returning a configured `PooledPBEStringEncryptor` (providing algorithm, iterations, salt/IV generators, and output type directly in Java).
+`CustomEncryptorDemoApplication` registers `@Bean(name = "encryptorBean")` returning a configured `JasyptCompatiblePBEStringEncryptor` (`com.ulisesbocchio.jasyptspringboot.crypto`, providing algorithm, iterations, salt/IV generators, and output type directly in Java with zero `org.jasypt` dependency).
 
 > **Note:** This sample uses legacy `PBEWithMD5AndDES` with `NoIvGenerator` purely to preserve historical test-fixture compatibility. For new applications, prefer AES-256-GCM or `PBEWITHHMACSHA512ANDAES_256`.
 

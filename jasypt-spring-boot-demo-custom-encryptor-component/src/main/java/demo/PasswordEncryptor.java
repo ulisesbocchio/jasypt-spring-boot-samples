@@ -1,8 +1,10 @@
 package demo;
 
-import org.jasypt.encryption.StringEncryptor;
-import org.jasypt.encryption.pbe.PooledPBEStringEncryptor;
-import org.jasypt.encryption.pbe.config.SimpleStringPBEConfig;
+import com.ulisesbocchio.jasyptspringboot.crypto.JasyptCompatiblePBEConfig;
+import com.ulisesbocchio.jasyptspringboot.crypto.JasyptCompatiblePBEStringEncryptor;
+import com.ulisesbocchio.jasyptspringboot.crypto.RandomIvGenerator;
+import com.ulisesbocchio.jasyptspringboot.crypto.RandomSaltGenerator;
+import com.ulisesbocchio.jasyptspringboot.crypto.StringEncryptor;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
@@ -16,19 +18,17 @@ import org.springframework.stereotype.Component;
 @Component("jasyptStringEncryptor")
 public class PasswordEncryptor implements StringEncryptor {
 
-    private final PooledPBEStringEncryptor delegate;
+    private final JasyptCompatiblePBEStringEncryptor delegate;
 
     public PasswordEncryptor(@Value("${jasypt.encryptor.password}") String password) {
-        SimpleStringPBEConfig config = new SimpleStringPBEConfig();
+        JasyptCompatiblePBEConfig config = new JasyptCompatiblePBEConfig();
         config.setPassword(password);
         config.setAlgorithm("PBEWITHHMACSHA512ANDAES_256");
-        config.setKeyObtentionIterations("210000");
-        config.setPoolSize("1");
-        config.setSaltGeneratorClassName("org.jasypt.salt.RandomSaltGenerator");
-        config.setIvGeneratorClassName("org.jasypt.iv.RandomIvGenerator");
+        config.setKeyObtentionIterations(210_000);
+        config.setSaltGenerator(new RandomSaltGenerator());
+        config.setIvGenerator(new RandomIvGenerator());
         config.setStringOutputType("base64");
-        this.delegate = new PooledPBEStringEncryptor();
-        this.delegate.setConfig(config);
+        this.delegate = new JasyptCompatiblePBEStringEncryptor(config);
     }
 
     @Override

@@ -5,4 +5,4 @@ jasypt:
       prefix: "ENC@["
       suffix: "]"
 secret2:
-  property: ENC@[af6IAnqiTf4JyOJsSASCSDBw5qzx/5k82lAgDJn6ZgDgzv6K7V8nL/Md4z6QLAsy]
+  property: ENC@[SlNCAgAJJ8AKnA+4U8RxCp+AFkJhiFPZOIAw7yVZugKZdEdHhUQS/sDUWtPattyDRfxpGoRCdQv7MWMuAAxQ]

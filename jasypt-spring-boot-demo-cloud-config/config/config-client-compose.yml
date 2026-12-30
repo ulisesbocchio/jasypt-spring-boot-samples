@@ -1,4 +1,4 @@
 user: cloud
-defaultPassword: ENC(Z9izdDL1soKi02oaiw/U75LvAmk+3r4VRIAb+uU7ARPkFimhaPwWAA600SzF9GG+)
+defaultPassword: ENC(SlNCAgAJJ8B0mVmEfvbaUl/8i4M+O41zwNfdrgYtdJzF4a0EPOixU1Veapj1ZO4xvQt9wJSFO/316YALSZcj)
 # works with @EnableEncryptableProperties and StandardEncryptableEnvironment
 endpoint: https://${user}:${defaultPassword}@remote:3000
