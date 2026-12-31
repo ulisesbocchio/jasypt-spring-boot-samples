@@ -10,7 +10,9 @@
 [![Java](https://img.shields.io/badge/Java-17%20%7C%2021%20%7C%2025-ED8B00?style=flat-square)](https://adoptium.net/)
 [![Samples](https://img.shields.io/badge/Modules-28-informational?style=flat-square)](#sample-catalog)
 
-[Quick Start](#quick-start) · [Sample Catalog](#sample-catalog) · [Testing Against Local Library](#testing-against-a-local-library-checkout) · [CI & Branch Pairing](#ci--branch-pairing) · [Main Library Docs](#main-library-documentation)
+[Quick Start](#quick-start) · [Version Compatibility & Branches](#version-compatibility--branches) · [Sample Catalog](#sample-catalog) · [Testing Against Local Library](#testing-against-a-local-library-checkout) · [CI & Branch Pairing](#ci--branch-pairing) · [Main Library Docs](#main-library-documentation)
+
+**Samples & Library Docs by Version:** **`7.0.x` *(current)*** · [`6.2.x` Samples](https://github.com/ulisesbocchio/jasypt-spring-boot-samples/tree/support/6.x) ([Docs](https://github.com/ulisesbocchio/jasypt-spring-boot/tree/support/6.x)) · [`5.0.x` Samples](https://github.com/ulisesbocchio/jasypt-spring-boot-samples/tree/v5.0.0) ([Docs](https://github.com/ulisesbocchio/jasypt-spring-boot/tree/jasypt-spring-boot-parent-5.0.0)) · [`4.0.x` (Boot 3) Samples](https://github.com/ulisesbocchio/jasypt-spring-boot-samples/tree/support/4.x) ([Docs](https://github.com/ulisesbocchio/jasypt-spring-boot/tree/support/4.x))
 
 </div>
 
@@ -21,6 +23,7 @@ This repository contains **28 runnable Spring Boot sample applications** that de
 ## Table of Contents
 
 - [Quick Start](#quick-start)
+- [Version Compatibility & Branches](#version-compatibility--branches)
 - [Choosing a Sample](#choosing-a-sample)
 - [Sample Catalog](#sample-catalog)
   - [Getting Started & Core Integration](#getting-started--core-integration)
@@ -63,6 +66,19 @@ JASYPT_ENCRYPTOR_PASSWORD=password mvn -f jasypt-spring-boot-demo-simple-starter
 ```
 
 > **Note:** Sample applications use bundled synthetic demo secrets and some runners/endpoints intentionally log or return decrypted demo values for verification. Never put real credentials into sample fixtures or deploy demo endpoints as-is.
+
+---
+
+## Version Compatibility & Branches
+
+Each major `jasypt-spring-boot` line has its own samples branch and release tags so you can always browse and run examples matching your Spring Boot and library version:
+
+| `jasypt-spring-boot` | Spring Boot | Samples Trunk / Tag | Library Docs | Notes |
+|---|---|---|---|---|
+| **`7.0.x`** *(current)* | `4.0+` (`4.2.1`) | [`master`](https://github.com/ulisesbocchio/jasypt-spring-boot-samples/tree/master) · [`v7.0.0`](https://github.com/ulisesbocchio/jasypt-spring-boot-samples/tree/v7.0.0) | [7.x Docs](https://github.com/ulisesbocchio/jasypt-spring-boot/tree/master/docs/README.md) | Zero `org.jasypt:jasypt`, default `AES-256-GCM` & hardened RSA hybrid |
+| **`6.2.x`** *(maintenance)* | `4.0+` (`4.2.0`) | [`support/6.x`](https://github.com/ulisesbocchio/jasypt-spring-boot-samples/tree/support/6.x) · [`v6.2.1`](https://github.com/ulisesbocchio/jasypt-spring-boot-samples/tree/v6.2.1) | [6.2.x Docs](https://github.com/ulisesbocchio/jasypt-spring-boot/tree/support/6.x/docs/README.md) | Bridge line with `6.x` PBE defaults + legacy `org.jasypt` SPI |
+| `5.0.x` *(superseded)* | `4.0+` (`4.2.0`) | [`v5.0.0`](https://github.com/ulisesbocchio/jasypt-spring-boot-samples/tree/v5.0.0) | [5.0.0 Docs](https://github.com/ulisesbocchio/jasypt-spring-boot/tree/jasypt-spring-boot-parent-5.0.0) | Initial Spring Boot 4 release |
+| **`4.0.x`** *(Boot 3 maintenance)* | `3.5.x` | [`support/4.x`](https://github.com/ulisesbocchio/jasypt-spring-boot-samples/tree/support/4.x) · [`v4.0.4`](https://github.com/ulisesbocchio/jasypt-spring-boot-samples/tree/v4.0.4) | [4.0.x Docs](https://github.com/ulisesbocchio/jasypt-spring-boot/tree/support/4.x) | Maintenance line for Spring Boot 3 |
 
 ---
 
@@ -156,7 +172,7 @@ Both `jasypt-spring-boot` and `jasypt-spring-boot-samples` run Java 17, 21, and 
 
 | Trigger in `jasypt-spring-boot-samples` | Library Version Tested by CI |
 |---|---|
-| Push to `master` | Checks out and builds `jasypt-spring-boot` **`master`** (fails if lookup fails). |
+| Push to `master` or `support/*.x` | Checks out and builds the matching `jasypt-spring-boot` trunk (`master` or `support/*.x`; fails if lookup fails). |
 | PR or branch with a same-named branch in `jasypt-spring-boot` | Checks out and builds that **matching library branch** (use matching branch names for coordinated cross-repo changes). |
 | PR or branch with no matching library branch | Uses `<jasypt.spring.boot.version>` pinned in [`pom.xml`](pom.xml). |
 

@@ -2,7 +2,7 @@ name: Java CI
 
 on:
   push:
-    branches: [master]
+    branches: [master, 'support/*.x']
   pull_request:
   workflow_dispatch:
 
@@ -52,8 +52,8 @@ jobs:
               printf 'Selected library branch %s at %s\n' "$BRANCH" "$sha"
               ;;
             2)
-              if [ "$BRANCH" = "master" ]; then
-                echo "::error::Library master was not found."
+              if [ "$BRANCH" = "master" ] || [[ "$BRANCH" == support/*.x ]]; then
+                echo "::error::Matching library trunk $BRANCH was not found."
                 exit 1
               fi
               echo "No matching library branch; using the release pinned in pom.xml."
