@@ -74,6 +74,17 @@ class LibrarySelectionTest(unittest.TestCase):
         self.assertNotEqual(result.returncode, 0)
         self.assertEqual(output, "")
 
+    def test_support_trunk_builds_matching_library_trunk(self):
+        result, output = self.select("support/6.x")
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertEqual(output, "ref=" + SHA + "\n")
+        self.assertIn("Selected library branch support/6.x", result.stdout)
+
+    def test_missing_support_trunk_is_an_error(self):
+        result, output = self.select("support/6.x", status=2)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertEqual(output, "")
+
     def test_transport_failure_does_not_silently_fall_back(self):
         result, output = self.select("feature", status=128)
         self.assertEqual(result.returncode, 128)
