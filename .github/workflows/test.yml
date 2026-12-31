@@ -6,6 +6,9 @@ on:
   pull_request:
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 concurrency:
   # A push to master gets a group of its own, so every merge commit keeps its result. Other runs share a group per
   # pull request or per ref, where a newer run cancels the older one.
