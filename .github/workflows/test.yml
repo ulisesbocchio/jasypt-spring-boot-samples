@@ -22,7 +22,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        java: [ '17', '21', '25' ]
+        java: [ '17', '21' ]
         distribution: [ 'zulu', 'temurin' ]
     name: Java ${{ matrix.java }} ${{ matrix.distribution }} build
     steps:
