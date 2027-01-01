@@ -1,0 +1,5 @@
+# Default runnable configuration (tests supply ephemeral runtime keys for each JSB3 suite).
+demo:
+  jsb3:
+    api-token: ${DEMO_API_TOKEN:synthetic-default-token}
+    db-password: ${DEMO_DB_PASSWORD:synthetic-default-db-password}
