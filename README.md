@@ -5,20 +5,20 @@
 **Executable sample applications & application-level integration test suite for [`jasypt-spring-boot`](https://github.com/ulisesbocchio/jasypt-spring-boot).**
 
 [![Java CI](https://github.com/ulisesbocchio/jasypt-spring-boot-samples/actions/workflows/test.yml/badge.svg)](https://github.com/ulisesbocchio/jasypt-spring-boot-samples/actions/workflows/test.yml)
-[![Library Version](https://img.shields.io/badge/jasypt--spring--boot-7.0.0-blue?style=flat-square)](https://github.com/ulisesbocchio/jasypt-spring-boot/releases)
+[![Library Version](https://img.shields.io/badge/jasypt--spring--boot-7.2.1-blue?style=flat-square)](https://github.com/ulisesbocchio/jasypt-spring-boot/releases)
 [![Spring Boot](https://img.shields.io/badge/Spring%20Boot-4.2-6DB33F?style=flat-square&logo=springboot&logoColor=white)](https://spring.io/projects/spring-boot)
 [![Java](https://img.shields.io/badge/Java-17%20%7C%2021%20%7C%2025-ED8B00?style=flat-square)](https://adoptium.net/)
-[![Samples](https://img.shields.io/badge/Modules-28-informational?style=flat-square)](#sample-catalog)
+[![Samples](https://img.shields.io/badge/Modules-29-informational?style=flat-square)](#sample-catalog)
 
 [Quick Start](#quick-start) · [Version Compatibility & Branches](#version-compatibility--branches) · [Sample Catalog](#sample-catalog) · [Testing Against Local Library](#testing-against-a-local-library-checkout) · [CI & Branch Pairing](#ci--branch-pairing) · [Main Library Docs](#main-library-documentation)
 
-**Samples & Library Docs by Version:** **`7.0.x` *(current)*** · [`6.2.x` Samples](https://github.com/ulisesbocchio/jasypt-spring-boot-samples/tree/support/6.x) ([Docs](https://github.com/ulisesbocchio/jasypt-spring-boot/tree/support/6.x)) · [`5.0.x` Samples](https://github.com/ulisesbocchio/jasypt-spring-boot-samples/tree/v5.0.0) ([Docs](https://github.com/ulisesbocchio/jasypt-spring-boot/tree/jasypt-spring-boot-parent-5.0.0)) · [`4.0.x` (Boot 3) Samples](https://github.com/ulisesbocchio/jasypt-spring-boot-samples/tree/support/4.x) ([Docs](https://github.com/ulisesbocchio/jasypt-spring-boot/tree/support/4.x))
+**Samples & Library Docs by Version:** **`7.2.x` *(current)*** · [`6.2.x` Samples](https://github.com/ulisesbocchio/jasypt-spring-boot-samples/tree/support/6.x) ([Docs](https://github.com/ulisesbocchio/jasypt-spring-boot/tree/support/6.x)) · [`5.0.x` Samples](https://github.com/ulisesbocchio/jasypt-spring-boot-samples/tree/v5.0.0) ([Docs](https://github.com/ulisesbocchio/jasypt-spring-boot/tree/jasypt-spring-boot-parent-5.0.0)) · [`4.0.x` (Boot 3) Samples](https://github.com/ulisesbocchio/jasypt-spring-boot-samples/tree/support/4.x) ([Docs](https://github.com/ulisesbocchio/jasypt-spring-boot/tree/support/4.x))
 
 </div>
 
 ---
 
-This repository contains **28 runnable Spring Boot sample applications** that demonstrate real-world usage of [`jasypt-spring-boot`](https://github.com/ulisesbocchio/jasypt-spring-boot) and serve as its application-level integration test suite across Java 17, 21, and 25.
+This repository contains **29 runnable Spring Boot sample applications** that demonstrate real-world usage of [`jasypt-spring-boot`](https://github.com/ulisesbocchio/jasypt-spring-boot) and serve as its application-level integration test suite across Java 17, 21, and 25.
 
 ## Table of Contents
 
@@ -41,7 +41,7 @@ This repository contains **28 runnable Spring Boot sample applications** that de
 
 **Prerequisites:** Java 17+ and Maven 3.9+. Docker is **not** required to run the Maven test suite (only the standalone `demo-cloud-config` Docker Compose workflow uses Docker).
 
-### Run the full 28-module integration suite
+### Run the full 29-module integration suite
 
 ```bash
 git clone https://github.com/ulisesbocchio/jasypt-spring-boot-samples.git
@@ -49,7 +49,7 @@ cd jasypt-spring-boot-samples
 mvn -B -ntp test
 ```
 
-By default, the parent [`pom.xml`](pom.xml) tests against the released `jasypt-spring-boot` version (`7.0.0`).
+By default, the parent [`pom.xml`](pom.xml) tests against the released `jasypt-spring-boot` version (`7.2.1`).
 
 ### Run a single sample's tests
 
@@ -75,7 +75,7 @@ Each major `jasypt-spring-boot` line has its own samples branch and release tags
 
 | `jasypt-spring-boot` | Spring Boot | Samples Trunk / Tag | Library Docs | Notes |
 |---|---|---|---|---|
-| **`7.0.x`** *(current)* | `4.0+` (`4.2.1`) | [`master`](https://github.com/ulisesbocchio/jasypt-spring-boot-samples/tree/master) · [`v7.0.0`](https://github.com/ulisesbocchio/jasypt-spring-boot-samples/tree/v7.0.0) | [7.x Docs](https://github.com/ulisesbocchio/jasypt-spring-boot/tree/master/docs/README.md) | Zero `org.jasypt:jasypt`, default `AES-256-GCM` & hardened RSA hybrid |
+| **`7.2.x`** *(current)* | `4.0+` (`4.2.1`) | [`master`](https://github.com/ulisesbocchio/jasypt-spring-boot-samples/tree/master) · [`v7.0.0`](https://github.com/ulisesbocchio/jasypt-spring-boot-samples/tree/v7.0.0) | [7.x Docs](https://github.com/ulisesbocchio/jasypt-spring-boot/tree/master/docs/README.md) | Zero `org.jasypt:jasypt`, `JSB\x03` (`XAES-256-GCM`, `Argon2id`, `ML-KEM`/PQ-T Hybrid, live key rings, `wrapped-dek`), default `AES-256-GCM` & hardened RSA hybrid |
 | **`6.2.x`** *(maintenance)* | `4.0+` (`4.2.0`) | [`support/6.x`](https://github.com/ulisesbocchio/jasypt-spring-boot-samples/tree/support/6.x) · [`v6.2.1`](https://github.com/ulisesbocchio/jasypt-spring-boot-samples/tree/v6.2.1) | [6.2.x Docs](https://github.com/ulisesbocchio/jasypt-spring-boot/tree/support/6.x/docs/README.md) | Bridge line with `6.x` PBE defaults + legacy `org.jasypt` SPI |
 | `5.0.x` *(superseded)* | `4.0+` (`4.2.0`) | [`v5.0.0`](https://github.com/ulisesbocchio/jasypt-spring-boot-samples/tree/v5.0.0) | [5.0.0 Docs](https://github.com/ulisesbocchio/jasypt-spring-boot/tree/jasypt-spring-boot-parent-5.0.0) | Initial Spring Boot 4 release |
 | **`4.0.x`** *(Boot 3 maintenance)* | `3.5.x` | [`support/4.x`](https://github.com/ulisesbocchio/jasypt-spring-boot-samples/tree/support/4.x) · [`v4.0.4`](https://github.com/ulisesbocchio/jasypt-spring-boot-samples/tree/v4.0.4) | [4.0.x Docs](https://github.com/ulisesbocchio/jasypt-spring-boot/tree/support/4.x) | Maintenance line for Spring Boot 3 |
@@ -87,6 +87,7 @@ Each major `jasypt-spring-boot` line has its own samples branch and release tags
 | If you want to… | Start here |
 |---|---|
 | Add `jasypt-spring-boot-starter` with minimal boilerplate | [`jasypt-spring-boot-demo-simple-starter`](jasypt-spring-boot-demo-simple-starter/README.md) |
+| Use `JSB\x03` (`XAES-256-GCM`, `Argon2id`, live key rings, Post-Quantum `ML-KEM` / PQ-T hybrid, or `wrapped-dek`) | [`jasypt-spring-boot-demo-jsb3`](jasypt-spring-boot-demo-jsb3/README.md) |
 | Use authenticated **AES-256-GCM** (key file, inline key, password, or pre-5.0 migration) | [`jasypt-spring-boot-demo-custom-encryptor-gcm`](jasypt-spring-boot-demo-custom-encryptor-gcm/README.md) |
 | Use **RSA asymmetric** public/private keys (PEM or DER) | [`jasypt-spring-boot-demo-simple-asymmetric`](jasypt-spring-boot-demo-simple-asymmetric/README.md) · [`-der`](jasypt-spring-boot-demo-simple-asymmetric-der/README.md) |
 | Wire a custom `StringEncryptor`, detector, resolver, or custom delimiters | [`jasypt-spring-boot-demo-custom-encryptor-component`](jasypt-spring-boot-demo-custom-encryptor-component/README.md) · [`-prefix-suffix`](jasypt-spring-boot-demo-custom-prefix-suffix/README.md) |
@@ -111,6 +112,7 @@ Each major `jasypt-spring-boot` line has its own samples branch and release tags
 
 | Sample | Dependency | What It Demonstrates | Library Guide |
 |---|---|---|---|
+| [`jasypt-spring-boot-demo-jsb3`](jasypt-spring-boot-demo-jsb3/README.md) | `jasypt-spring-boot-starter` | `JSB\x03` agile suites (`xaes-256-gcm`, RFC 9106 `argon2id-xaes-256-gcm`), live `keys.<kid>.*` rotation rings with `JSB\x02` fallback, Post-Quantum `ml-kem-1024` & PQ/T hybrid (`x25519-ml-kem-768`, `p384-ml-kem-1024`), two-tier `wrapped-dek`, `quantum-safe-only`, and CycloneDX 1.6 CBOM inspection. | [JSB3, Argon2id & Post-Quantum ML-KEM](https://github.com/ulisesbocchio/jasypt-spring-boot/blob/master/docs/how-to/jsb3-keyring-argon2-and-pqc.md) |
 | [`jasypt-spring-boot-demo-custom-encryptor-gcm`](jasypt-spring-boot-demo-custom-encryptor-gcm/README.md) | `jasypt-spring-boot-starter` | Six AES-256-GCM profiles: custom `SimpleGCMStringEncryptor` bean, key file location, inline Base64 key, password with random salt, password with custom salt, and pre-5.0 legacy decryption. | [AES-256-GCM](https://github.com/ulisesbocchio/jasypt-spring-boot/blob/master/docs/how-to/encrypt-with-aes-gcm-key.md) |
 | [`jasypt-spring-boot-demo-simple-asymmetric`](jasypt-spring-boot-demo-simple-asymmetric/README.md) | `jasypt-spring-boot-starter` | RSA asymmetric decryption with PEM keys, tested across camelCase, kebab-case, snake_case, and environment-variable property bindings. | [Asymmetric RSA](https://github.com/ulisesbocchio/jasypt-spring-boot/blob/master/docs/how-to/encrypt-with-asymmetric-rsa.md) |
 | [`jasypt-spring-boot-demo-simple-asymmetric-der`](jasypt-spring-boot-demo-simple-asymmetric-der/README.md) | `jasypt-spring-boot-starter` | RSA asymmetric decryption using binary DER keys (`private_key.der` / `public_key.der`). | [Asymmetric RSA](https://github.com/ulisesbocchio/jasypt-spring-boot/blob/master/docs/how-to/encrypt-with-asymmetric-rsa.md) |
@@ -176,7 +178,7 @@ Both `jasypt-spring-boot` and `jasypt-spring-boot-samples` run Java 17, 21, and 
 | PR or branch with a same-named branch in `jasypt-spring-boot` | Checks out and builds that **matching library branch** (use matching branch names for coordinated cross-repo changes). |
 | PR or branch with no matching library branch | Uses `<jasypt.spring.boot.version>` pinned in [`pom.xml`](pom.xml). |
 
-Conversely, `jasypt-spring-boot`'s own CI always checks out `jasypt-spring-boot-samples` (matching branch if present, otherwise `master`) and runs this entire 28-module reactor against the freshly built library.
+Conversely, `jasypt-spring-boot`'s own CI always checks out `jasypt-spring-boot-samples` (matching branch if present, otherwise `master`) and runs this entire 29-module reactor against the freshly built library.
 
 ---
 

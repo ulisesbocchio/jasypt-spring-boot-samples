@@ -17,7 +17,8 @@
         <spring.cloud.version>2026.0.1</spring.cloud.version>
         <maven.compiler.version>3.16.0</maven.compiler.version>
         <start-class>Application</start-class>
-        <jasypt.spring.boot.version>7.0.0</jasypt.spring.boot.version>
+        <jasypt.spring.boot.version>7.2.1</jasypt.spring.boot.version>
+        <bouncycastle.version>1.86</bouncycastle.version>
         <junit-pioneer.version>2.3.0</junit-pioneer.version>
         <redisson.version>4.9.0</redisson.version>
     </properties>
@@ -39,6 +40,7 @@
         <module>jasypt-spring-boot-demo-db-h2</module>
         <module>jasypt-spring-boot-demo-indirect-password</module>
         <module>jasypt-spring-boot-demo-ivgenerator</module>
+        <module>jasypt-spring-boot-demo-jsb3</module>
         <module>jasypt-spring-boot-demo-logging</module>
         <module>jasypt-spring-boot-demo-no-password</module>
         <module>jasypt-spring-boot-demo-redisson</module>
@@ -189,6 +191,11 @@
                 <groupId>org.redisson</groupId>
                 <artifactId>redisson-spring-boot-starter</artifactId>
                 <version>${redisson.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.bouncycastle</groupId>
+                <artifactId>bcprov-jdk18on</artifactId>
+                <version>${bouncycastle.version}</version>
             </dependency>
         </dependencies>
     </dependencyManagement>

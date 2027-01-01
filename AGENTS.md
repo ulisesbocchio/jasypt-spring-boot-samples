@@ -22,14 +22,14 @@ This repository is the application-level integration-test suite for `jasypt-spri
 
 ## Toolchain and dependency pairing
 - Multi-module Maven build with Java release 17. CI covers Java 17, 21, and 25 on Zulu and Temurin.
-- The parent targets Spring Boot `4.2.1` and Spring Cloud `2026.0.1` and pins released Jasypt Spring Boot `7.0.0`. Read the POM for current values; CI overrides `-Djasypt.spring.boot.version` automatically when paired with a matching library branch.
-- All 28 sample modules use the native `com.ulisesbocchio.jasyptspringboot.crypto.*` SPI with zero `org.jasypt:jasypt` dependency and exercise `7.0.0` defaults (`AES-256-GCM` password mode and hardened RSA OAEP-SHA256 + strict authenticated hybrid v2), alongside opt-in PBE samples (`demo-ivgenerator`, `demo-simple-ivgenerator`).
+- The parent targets Spring Boot `4.2.1` and Spring Cloud `2026.0.1` and pins released Jasypt Spring Boot `7.2.1`. Read the POM for current values; CI overrides `-Djasypt.spring.boot.version` automatically when paired with a matching library branch.
+- All 29 sample modules use the native `com.ulisesbocchio.jasyptspringboot.crypto.*` SPI with zero `org.jasypt:jasypt` dependency and exercise `7.x` defaults (`AES-256-GCM` password mode and hardened RSA OAEP-SHA256 + strict authenticated hybrid v2), `7.2.x` `JSB\x03` agile suites (`demo-jsb3`), and opt-in PBE samples (`demo-ivgenerator`, `demo-simple-ivgenerator`).
 - A sibling library checkout does not automatically replace the released dependency. Install the library and pass `-Djasypt.spring.boot.version=<installed-version>`.
 - Keep dependency versions managed in the parent. Do not pin a local snapshot in committed POMs merely to validate a paired change.
 - Preserve the compiler's annotation-processor configuration and Surefire's `--add-opens` for `java.lang` and `java.util`: JUnit Pioneer tests modify environment variables on modern JDKs.
 
 ## Sample map
-There are currently 28 modules, listed in the root POM.
+There are currently 29 modules, listed in the root POM.
 
 - `jasypt-spring-boot-demo-simple-starter`: useful first example of starter integration and encrypted values consumed through Spring; no external database/server required.
 - `jasypt-spring-boot-demo-simple`: minimal annotation-based integration.
@@ -38,6 +38,7 @@ There are currently 28 modules, listed in the root POM.
 - `jasypt-spring-boot-demo-custom-encryptor-component`: constructor-injected encryptor component, type-based injection, and encrypted environment-variable integration.
 - `jasypt-spring-boot-demo-simple-asymmetric` and `jasypt-spring-boot-demo-simple-asymmetric-der`: asymmetric key formats.
 - `jasypt-spring-boot-demo-ivgenerator` and `jasypt-spring-boot-demo-simple-ivgenerator`: IV generation.
+- `jasypt-spring-boot-demo-jsb3`: `7.2.x` `JSB\x03` agile suites (`xaes-256-gcm`, `argon2id-xaes-256-gcm`), live `keys.<kid>.*` rotation ring + `JSB\x02` fallback, Post-Quantum `ml-kem-1024` / PQ-T hybrid (`x25519-ml-kem-768`, `p384-ml-kem-1024`), two-tier `wrapped-dek`, `quantum-safe-only`, and CycloneDX 1.6 CBOM inspection.
 - `jasypt-spring-boot-demo-indirect-password` and `jasypt-spring-boot-demo-no-password`: alternate secret/configuration paths.
 - `jasypt-spring-boot-demo-logging`: early logging initialization, reset behavior, and logging integration.
 - `jasypt-spring-boot-demo-db-h2`: embedded H2 datasource integration.
