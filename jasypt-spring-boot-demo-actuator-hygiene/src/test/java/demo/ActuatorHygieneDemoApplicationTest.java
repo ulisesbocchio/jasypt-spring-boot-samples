@@ -124,7 +124,7 @@ class ActuatorHygieneDemoApplicationTest {
                 .web(WebApplicationType.NONE)
                 .properties(
                         "jasypt.encryptor.cache-mode=TTL",
-                        "jasypt.encryptor.cache-ttl=60ms",
+                        "jasypt.encryptor.cache-ttl=300ms",
                         "demo.hygiene.stripe-dsn=ENC(ttl-secret)"
                 )
                 .run()) {
@@ -132,7 +132,7 @@ class ActuatorHygieneDemoApplicationTest {
             String cached = ctx.getEnvironment().getProperty("demo.hygiene.stripe-dsn");
             assertThat(cached).isEqualTo(first);
 
-            Thread.sleep(90L);
+            Thread.sleep(400L);
             String refreshed = ctx.getEnvironment().getProperty("demo.hygiene.stripe-dsn");
             assertThat(refreshed).isNotEqualTo(first);
         }

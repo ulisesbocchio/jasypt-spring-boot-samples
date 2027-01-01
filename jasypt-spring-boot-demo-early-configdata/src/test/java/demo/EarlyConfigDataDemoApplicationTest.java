@@ -91,8 +91,18 @@ class EarlyConfigDataDemoApplicationTest {
                 .keyId("k2025")
                 .build()).encrypt("rotated-bootstrap-token");
 
+        AtomicReference<String> envPreparedPassword = new AtomicReference<>();
+        ApplicationListener<ApplicationEnvironmentPreparedEvent> observer = event -> {
+            var rawLoadedSource = event.getEnvironment().getPropertySources().get("demo-vendor-keyring");
+            while (rawLoadedSource instanceof EncryptablePropertySource<?> wrapped) {
+                rawLoadedSource = wrapped.getDelegate();
+            }
+            envPreparedPassword.set((String) rawLoadedSource.getProperty("demo.vendor.loaded.password"));
+        };
+
         try (ConfigurableApplicationContext ctx = new SpringApplicationBuilder(EarlyConfigDataDemoApplication.class)
                 .web(WebApplicationType.NONE)
+                .listeners(observer)
                 .properties(
                         "spring.config.import=demo-vendor:keyring",
                         "jasypt.encryptor.early=true",
@@ -103,6 +113,7 @@ class EarlyConfigDataDemoApplicationTest {
                         "jasypt.encryptor.keys.k2026.gcm-secret-key-string=" + key2026,
                         "demo.vendor.password=ENC(" + encWithOldKey + ")")
                 .run()) {
+            assertThat(envPreparedPassword.get()).isEqualTo("rotated-bootstrap-token");
             assertThat(ctx.getEnvironment().getProperty("demo.vendor.loaded.password"))
                     .isEqualTo("rotated-bootstrap-token");
         }
