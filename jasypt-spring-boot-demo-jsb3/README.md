@@ -27,7 +27,7 @@ mvn -B -ntp -pl jasypt-spring-boot-demo-jsb3 -am test
 ```bash
 # Generate a fresh 256-bit key and encrypt a synthetic demo token using the jasypt CLI:
 KEY=$(jasypt keygen --suite xaes-256-gcm)
-TOKEN=$(jasypt encrypt-value --suite xaes-256-gcm --key-id demo-k1 --gcm-key "$KEY" --value "synthetic-demo-token")
+TOKEN=$(jasypt encrypt-value --suite xaes-256-gcm --key-id demo-k1 --gcm-secret-key-string "$KEY" --value "synthetic-demo-token")
 
 DEMO_API_TOKEN="$TOKEN" \
 JASYPT_ENCRYPTOR_SUITE=xaes-256-gcm \

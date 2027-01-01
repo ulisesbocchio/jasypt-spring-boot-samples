@@ -22,6 +22,7 @@ import java.util.List;
 import java.util.Map;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 class Jsb3IntegrationDemoTest {
 
@@ -73,6 +74,16 @@ class Jsb3IntegrationDemoTest {
         String encToken = writer.encrypt("synthetic-argon2-token");
         String encDb = writer.encrypt("synthetic-argon2-db-pass");
 
+        // Ciphertext requiring 8192 KiB exceeds the consumer's configured max-memory-kib=4096 ceiling
+        Jsb3Encryptor highMemWriter = new Jsb3Encryptor(Jsb3Encryptor.Config.builder(Jsb3Suite.ARGON2ID_XAES_256_GCM)
+                .password("synthetic-argon2-passphrase")
+                .keyId("argon-k1")
+                .argon2MemoryKiB(8192)
+                .argon2Iterations(1)
+                .argon2Parallelism(1)
+                .build());
+        String encOverCeiling = highMemWriter.encrypt("should-be-rejected-by-dos-ceiling");
+
         CiphertextInspection inspected = CiphertextInspector.inspect(encToken);
         assertThat(inspected.format()).isEqualTo(CiphertextFormat.JSB_V3_ARGON2ID_XAES_256_GCM);
         assertThat(inspected.keyId()).isEqualTo("argon-k1");
@@ -88,11 +99,16 @@ class Jsb3IntegrationDemoTest {
                 "jasypt.encryptor.argon2.parallelism", "1",
                 "jasypt.encryptor.argon2.max-memory-kib", "4096",
                 "demo.jsb3.api-token", "ENC(" + encToken + ")",
-                "demo.jsb3.db-password", "ENC(" + encDb + ")"
+                "demo.jsb3.db-password", "ENC(" + encDb + ")",
+                "demo.jsb3.over-ceiling", "ENC(" + encOverCeiling + ")"
         ))) {
             DemoJsb3Properties props = ctx.getBean(DemoJsb3Properties.class);
             assertThat(props.getApiToken()).isEqualTo("synthetic-argon2-token");
             assertThat(props.getDbPassword()).isEqualTo("synthetic-argon2-db-pass");
+            assertThatThrownBy(() -> ctx.getEnvironment().getProperty("demo.jsb3.over-ceiling"))
+                    .isInstanceOf(IllegalArgumentException.class)
+                    .hasMessageContaining("Argon2id memoryKiB 8192")
+                    .hasMessageContaining("4096");
         }
     }
 
