@@ -22,14 +22,14 @@ This repository is the application-level integration-test suite for `jasypt-spri
 
 ## Toolchain and dependency pairing
 - Multi-module Maven build with Java release 17. CI covers Java 17, 21, and 25 on Zulu and Temurin.
-- The parent targets Spring Boot `4.2.1` and Spring Cloud `2026.0.1` and pins released Jasypt Spring Boot `7.2.1`. Read the POM for current values; CI overrides `-Djasypt.spring.boot.version` automatically when paired with a matching library branch.
-- All 29 sample modules use the native `com.ulisesbocchio.jasyptspringboot.crypto.*` SPI with zero `org.jasypt:jasypt` dependency and exercise `7.x` defaults (`AES-256-GCM` password mode and hardened RSA OAEP-SHA256 + strict authenticated hybrid v2), `7.2.x` `JSB\x03` agile suites (`demo-jsb3`), and opt-in PBE samples (`demo-ivgenerator`, `demo-simple-ivgenerator`).
+- The parent targets Spring Boot `4.2.1` and Spring Cloud `2026.0.1` and pins released Jasypt Spring Boot `7.3.0`. Read the POM for current values; CI overrides `-Djasypt.spring.boot.version` automatically when paired with a matching library branch.
+- All 32 sample modules use the native `com.ulisesbocchio.jasyptspringboot.crypto.*` SPI with zero `org.jasypt:jasypt` dependency and exercise `7.x` defaults (`AES-256-GCM` password mode and hardened RSA OAEP-SHA256 + strict authenticated hybrid v2), `7.2.x` `JSB\x03` agile suites (`demo-jsb3`), `7.3.x` Cloud KMS / Vault Transit (`demo-kms-vault`) and early `ConfigData` bootstrap binding (`demo-early-configdata`), `7.1+` Actuator hygiene & guardrails (`demo-actuator-hygiene`), and opt-in PBE samples (`demo-ivgenerator`, `demo-simple-ivgenerator`).
 - A sibling library checkout does not automatically replace the released dependency. Install the library and pass `-Djasypt.spring.boot.version=<installed-version>`.
 - Keep dependency versions managed in the parent. Do not pin a local snapshot in committed POMs merely to validate a paired change.
 - Preserve the compiler's annotation-processor configuration and Surefire's `--add-opens` for `java.lang` and `java.util`: JUnit Pioneer tests modify environment variables on modern JDKs.
 
 ## Sample map
-There are currently 29 modules, listed in the root POM.
+There are currently 32 modules, listed in the root POM.
 
 - `jasypt-spring-boot-demo-simple-starter`: useful first example of starter integration and encrypted values consumed through Spring; no external database/server required.
 - `jasypt-spring-boot-demo-simple`: minimal annotation-based integration.
@@ -39,6 +39,9 @@ There are currently 29 modules, listed in the root POM.
 - `jasypt-spring-boot-demo-simple-asymmetric` and `jasypt-spring-boot-demo-simple-asymmetric-der`: asymmetric key formats.
 - `jasypt-spring-boot-demo-ivgenerator` and `jasypt-spring-boot-demo-simple-ivgenerator`: IV generation.
 - `jasypt-spring-boot-demo-jsb3`: `7.2.x` `JSB\x03` agile suites (`xaes-256-gcm`, `argon2id-xaes-256-gcm`), live `keys.<kid>.*` rotation ring + `JSB\x02` fallback, Post-Quantum `ml-kem-1024` / PQ-T hybrid (`x25519-ml-kem-768`, `p384-ml-kem-1024`), two-tier `wrapped-dek`, `quantum-safe-only`, and CycloneDX 1.6 CBOM inspection.
+- `jasypt-spring-boot-demo-kms-vault`: `7.3.x` unified `JSB\x03` (`0x20`) Cloud KMS & Vault Transit starters (`vault-transit` live loopback HTTP direct + two-tier `wrapped-dek` + CBOM, `kms-aws`, `kms-gcp`, `kms-azure` versioned rotation).
+- `jasypt-spring-boot-demo-early-configdata`: `7.3.x` early `ConfigData` bootstrap binding (`jasypt.encryptor.early=true`) with real `ConfigDataLocationResolver`/`Loader` decrypting vendor credentials before `ApplicationEnvironmentPreparedEvent`.
+- `jasypt-spring-boot-demo-actuator-hygiene`: `7.1+` live HTTP `/actuator/env` & `/actuator/configprops` `ENC(...)` sanitization, `cache-mode=NONE`/`TTL`, `quantum-safe-only=true`, `gcm-min-key-bits=256`, and `asymmetric-reject-v1-hybrid=true`.
 - `jasypt-spring-boot-demo-indirect-password` and `jasypt-spring-boot-demo-no-password`: alternate secret/configuration paths.
 - `jasypt-spring-boot-demo-logging`: early logging initialization, reset behavior, and logging integration.
 - `jasypt-spring-boot-demo-db-h2`: embedded H2 datasource integration.

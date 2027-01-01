@@ -1,0 +1,4 @@
+org.springframework.boot.context.config.ConfigDataLocationResolver=\
+demo.DemoVendorConfigDataLocationResolver
+org.springframework.boot.context.config.ConfigDataLoader=\
+demo.DemoVendorConfigDataLoader
